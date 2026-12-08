@@ -300,6 +300,30 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
 }
 @media (max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow div{border-left:1px solid var(--line)!important;border-radius:0!important;margin:0 0 -1px}.lms-band{grid-template-columns:1fr}}
 @media (max-width:600px){.feat-grid,.flow,.benefits{grid-template-columns:1fr}.lms-band{padding:24px}}
+
+.wk{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
+.wk-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.wk-head{background:linear-gradient(100deg,var(--navy),var(--teal));color:#fff;padding:16px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.wk-head b{font-size:18px}
+.wk-head span{font-size:13px;color:#d8e7f2}
+.wk-body{padding:18px 20px}
+.wk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.wk-stats div{background:var(--bg);border-radius:8px;padding:10px;text-align:center}
+.wk-stats b{display:block;font-size:22px;color:var(--navy)}
+.wk-stats span{font-size:12px;color:var(--muted)}
+.bars{display:grid;gap:10px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:9px;border-radius:5px;background:#e4ebf2;overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--teal-btn);border-radius:5px}
+.bar em{font-style:normal;font-weight:600;color:var(--navy);text-align:right}
+.remark{font-size:14px;border-left:3px solid var(--teal-btn);padding:4px 0 4px 12px;color:var(--ink)}
+.remark small{display:block;color:var(--muted);margin-top:2px}
+.sample-tag{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.wk-list{list-style:none;display:grid;gap:12px;margin-top:16px}
+.wk-list li{display:flex;gap:10px;align-items:flex-start}
+.wk-list li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-btn);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+@media (max-width:900px){.wk{grid-template-columns:1fr}}
+@media (max-width:480px){.bar{grid-template-columns:90px 1fr 40px}}
 </style>
 </head>
 <body>
@@ -409,6 +433,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
             <li>Online classes and uploaded lectures</li>
             <li>Pre-assessment and post-assessment</li>
             <li>Exam preparation practice</li>
+            <li>Weekly student progress report</li>
           </ul>
         </div>
         <div class="acts">
@@ -525,7 +550,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
     <div class="wrap">
       <h2 class="sec">LMS Features</h2>
       <p class="lead">Everything a student needs to learn online, in one place.</p>
-      <div class="feat-grid"><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 9 5 2-5 2z"/></svg></div><h3>Online Classes</h3><p>Join live 1-on-1 or group classes from home, on any phone, tablet or laptop.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><h3>Lectures Uploaded</h3><p>Tutors upload lectures, notes and worksheets to the LMS, so your child can watch again and revise whenever needed.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Pre-Assessment</h3><p>A short test before the course starts shows where the student stands, so lessons begin at the right level.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div><h3>Post-Assessment</h3><p>A final test after the course measures how much the student has improved and what still needs work.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8"/></svg></div><h3>Exam Preparation</h3><p>Practice papers, topic tests and revision plans for school boards, IGCSE, IB, SAT and other exams.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Progress Tracking</h3><p>Parents and students can see results from each assessment in one place.</p></div></div>
+      <div class="feat-grid"><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 9 5 2-5 2z"/></svg></div><h3>Online Classes</h3><p>Join live 1-on-1 or group classes from home, on any phone, tablet or laptop.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><h3>Lectures Uploaded</h3><p>Tutors upload lectures, notes and worksheets to the LMS, so your child can watch again and revise whenever needed.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Pre-Assessment</h3><p>A short test before the course starts shows where the student stands, so lessons begin at the right level.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div><h3>Post-Assessment</h3><p>A final test after the course measures how much the student has improved and what still needs work.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8"/></svg></div><h3>Exam Preparation</h3><p>Practice papers, topic tests and revision plans for school boards, IGCSE, IB, SAT and other exams.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Weekly Student Progress</h3><p>A progress report every week with attendance, lectures watched, test results and the tutor's remarks.</p></div></div>
     </div>
   </section>
   <section class="block" style="padding-top:0">
@@ -535,9 +560,38 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
     </div>
   </section>
   <section class="block" style="padding-top:0">
+    <div class="wrap wk">
+      <div>
+        <h2 class="sec">Weekly Student Progress</h2>
+        <p class="lead">Parents do not have to ask how the week went. Every week the LMS shows how the student is doing.</p>
+        <ul class="wk-list">
+          <li>Classes attended and lectures watched this week</li>
+          <li>Pre-assessment, quiz and post-assessment results</li>
+          <li>Subject-wise strengths and topics that need work</li>
+          <li>The tutor's remarks and the plan for next week</li>
+        </ul>
+      </div>
+      <div>
+        <div class="wk-card">
+          <div class="wk-head"><b>Weekly Progress Report</b><span>Week 3 · Grade 8 Mathematics</span></div>
+          <div class="wk-body">
+            <div class="wk-stats"><div><b>3 / 3</b><span>Classes attended</span></div><div><b>5</b><span>Lectures watched</span></div><div><b>78%</b><span>Weekly quiz</span></div></div>
+            <div class="bars">
+              <div class="bar"><span>Algebra</span><i><u style="width:82%"></u></i><em>82%</em></div>
+              <div class="bar"><span>Geometry</span><i><u style="width:70%"></u></i><em>70%</em></div>
+              <div class="bar"><span>Word problems</span><i><u style="width:64%"></u></i><em>64%</em></div>
+            </div>
+            <div class="remark">Good progress in algebra. Needs more practice with word problems next week.<small>Tutor remarks</small></div>
+          </div>
+        </div>
+        <div class="sample-tag">Sample report, shown for illustration.</div>
+      </div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
     <div class="wrap">
       <h2 class="sec">Benefits for Students &amp; Parents</h2>
-      <ul class="benefits"><li>Learn from home, with no travel time</li><li>Rewatch lectures as many times as needed</li><li>Know the starting level before lessons begin</li><li>See clear before-and-after results</li><li>Practise for exams in one place</li><li>Works on phone, tablet and computer</li><li>Revise at your own pace between classes</li><li>Parents can follow progress easily</li></ul>
+      <ul class="benefits"><li>Learn from home, with no travel time</li><li>Rewatch lectures as many times as needed</li><li>Know the starting level before lessons begin</li><li>See clear before-and-after results</li><li>Practise for exams in one place</li><li>Works on phone, tablet and computer</li><li>Revise at your own pace between classes</li><li>Weekly progress report, so parents always know how the week went</li></ul>
     </div>
   </section>
   <section class="block" style="padding-top:0">

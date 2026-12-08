@@ -324,6 +324,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
 .wk-list li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-btn);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
 @media (max-width:900px){.wk{grid-template-columns:1fr}}
 @media (max-width:600px){.lms-fee .amt{text-align:left}}
+@media (max-width:480px){.calc-row{grid-template-columns:1fr}}
 @media (max-width:480px){.bar{grid-template-columns:90px 1fr 40px}}
 
 .terms{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal-btn);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px;margin-top:26px}
@@ -349,6 +350,31 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
 .chk-hint{font-size:12px;color:var(--muted);font-weight:400}
 .chk-err{display:none;font-size:13px;color:#b3261e;font-weight:600}
 .chk-err.on{display:block}
+
+[hidden]{display:none!important}
+.flex-box{background:var(--teal-soft);border:1px solid #bfe3e3;border-radius:8px;padding:12px;margin-bottom:12px;display:grid;gap:10px}
+.flex-box .field{margin-bottom:0}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.time-row label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.time-row input{border:1px solid #cdd6e0;border-radius:6px;padding:8px 10px;background:#fff;width:100%;font-size:15px}
+.opt30{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #cdd6e0;border-radius:8px;padding:10px 12px;cursor:pointer;transition:border-color .15s}
+.opt30:hover{border-color:var(--teal-btn)}
+.opt30 input{accent-color:var(--teal-btn);width:18px;height:18px;margin-top:2px;flex:none}
+.opt30 b{color:var(--navy);display:block}
+.opt30 small{color:var(--muted);font-size:13px}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc-row select,.calc-row input{border:1px solid #cdd6e0;border-radius:6px;padding:8px 10px;background:#fff;width:100%;font-size:15px}
+.calc-row input:disabled{background:#eef2f6;color:var(--muted)}
+.quote{background:#fff;border:1px solid #bfe3e3;border-radius:8px;padding:12px;font-size:14px}
+.quote h4{font-size:15px;color:var(--navy);margin-bottom:6px}
+.quote .pk{color:var(--teal-dark);font-weight:600;margin-bottom:8px}
+.quote dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-variant-numeric:tabular-nums}
+.quote dt{color:var(--muted)}
+.quote dd{text-align:right;font-weight:600}
+.quote .tot{border-top:1px solid var(--line);padding-top:6px;margin-top:2px;color:var(--navy);font-size:16px}
+.quote .muted{color:var(--muted)}
+.quote small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.opt30:has(input:checked){border-color:var(--teal-btn);box-shadow:0 0 0 2px rgba(27,166,168,.18)}
 </style>
 </head>
 <body>
@@ -544,6 +570,20 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
           <div class="field"><label id="pSubjL">Subjects / Curriculum <span class="chk-hint">(pick one or more)</span></label><div class="chk-group" id="pSubj" role="group" aria-labelledby="pSubjL"></div><div class="chk-err" id="pSubjE">Please select at least one subject.</div></div>
           <div class="field"><label for="pSched">Preferred Schedule</label>
             <select id="pSched" required><option value="">Select…</option><option>Weekdays – Morning</option><option>Weekdays – Afternoon</option><option>Weekdays – Evening</option><option>Weekends</option><option>Flexible</option></select></div>
+          <div class="flex-box" id="flexBox" hidden>
+            <div class="field"><label>Preferred Timing</label>
+              <div class="time-row">
+                <label for="pFrom">From<input id="pFrom" type="time" step="900"></label>
+                <label for="pTo">To<input id="pTo" type="time" step="900"></label>
+              </div>
+            </div>
+            <label class="opt30" for="p30"><input type="checkbox" id="p30"><span><b>30 Days Class</b><small>A class every day for 30 days, at the timing above.</small></span></label>
+            <div class="calc-row">
+              <div class="field"><label for="pTier">Package</label><select id="pTier"></select></div>
+              <div class="field"><label for="pClasses">Number of classes</label><input id="pClasses" type="number" min="1" max="60" value="12" inputmode="numeric"></div>
+            </div>
+            <div class="quote" id="quote" aria-live="polite"></div>
+          </div>
           <div class="field"><label for="pPhone">WhatsApp Number</label><input id="pPhone" type="tel" required placeholder="+971 …"></div>
           <button class="btn btn-teal btn-block" type="submit">Get Custom Study Plan</button>
         </form>
@@ -941,8 +981,52 @@ function needSubjects(el){const ok=getSubjects(el).length>0;$("#"+el.id+"E").cla
 buildMulti($("#pSubj"),$("#pSubjE")); buildMulti($("#bSubj"),$("#bSubjE"));
 $("#planForm").onsubmit=e=>{e.preventDefault();
   if(!needSubjects($("#pSubj")))return;
-  notify("Custom Study Plan",{"Grade":$("#pGrade").value,"Subjects":getSubjects($("#pSubj")).join(", "),"Schedule":$("#pSched").value,"WhatsApp":$("#pPhone").value});
-  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${$("#pSched").value}\nWhatsApp: ${$("#pPhone").value}`)};
+  const sched=scheduleText();
+  notify("Custom Study Plan",{"Grade":$("#pGrade").value,"Subjects":getSubjects($("#pSubj")).join(", "),"Schedule":sched.schedule,"Timing":sched.timing,"30 Days Class":sched.days30,...(sched.quote&&sched.quote.hours>0?{"Package":sched.quote.name,"Tuition amount":money(sched.quote.tuition),"LMS fee (one time)":money(LMS_FEE),"Estimated total":money(sched.quote.total)}:{}),"WhatsApp":$("#pPhone").value});
+  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${sched.schedule}${sched.timing!=="-"?"\nTiming: "+sched.timing:""}${sched.days30==="Yes"?"\n30 Days Class: Yes":""}${sched.quote&&sched.quote.hours>0?`\nPackage: ${sched.quote.name}\nTuition: ${money(sched.quote.tuition)}\nLMS fee (one time): ${money(LMS_FEE)}\nEstimated total: ${money(sched.quote.total)}`:""}\nWhatsApp: ${$("#pPhone").value}`)};
+
+/* Flexible schedule: show timing + 30 Days Class option */
+const fmtTime=v=>{if(!v)return"";const[H,M]=v.split(":").map(Number);return`${(H%12)||12}:${String(M).padStart(2,"0")} ${H<12?"AM":"PM"}`};
+function syncFlex(){
+  const on=$("#pSched").value==="Flexible";
+  $("#flexBox").hidden=!on; $("#pFrom").required=on; $("#pTo").required=on;
+  if(!on){$("#pFrom").value="";$("#pTo").value="";$("#p30").checked=false}
+  calcQuote();
+}
+/* Custom package calculator: hours per class x number of classes x package rate */
+const LMS_FEE=5000;
+$("#pTier").innerHTML=PLANS.map(p=>`<option value="${p.id}"${p.id==="standard"?" selected":""}>${p.name} (${money(p.price)}/hr)</option>`).join("");
+function quoteData(){
+  const f=$("#pFrom").value,t=$("#pTo").value,plan=PLANS.find(p=>p.id===$("#pTier").value)||PLANS[0];
+  const days30=$("#p30").checked;
+  const classes=days30?30:Math.max(1,Math.min(60,parseInt($("#pClasses").value,10)||0));
+  let hours=0;if(f&&t){const[a,b]=f.split(":").map(Number),[c,d]=t.split(":").map(Number);hours=((c*60+d)-(a*60+b))/60}
+  const tuition=hours>0?Math.round(hours*classes*plan.price):0;
+  const name=`${plan.name} · ${days30?"30 Days Class":classes+" classes"}${hours>0?` · ${+hours.toFixed(2)} hr per class`:""}`;
+  return{plan,days30,classes,hours,tuition,total:tuition+LMS_FEE,name};
+}
+function calcQuote(){
+  $("#pClasses").disabled=$("#p30").checked; if($("#p30").checked)$("#pClasses").value=30;
+  const q=quoteData();
+  if(!(q.hours>0)){$("#quote").innerHTML=`<h4>Your package</h4><span class="muted">Choose a From and To time to see the amount.</span>`;return}
+  $("#quote").innerHTML=`<h4>Your package</h4><div class="pk">${q.name}</div>
+    <dl><dt>${+q.hours.toFixed(2)} hr × ${q.classes} classes × ${money(q.plan.price)}</dt><dd>${money(q.tuition)}</dd>
+    <dt>LMS subscription (one time, lifetime)</dt><dd>${money(LMS_FEE)}</dd>
+    <dt class="tot">Estimated total</dt><dd class="tot">${money(q.total)}</dd></dl>
+    <small>Tuition is paid 100% in advance after you confirm. Skip the LMS fee if you already have it.</small>`;
+}
+["#pFrom","#pTo","#p30","#pTier","#pClasses"].forEach(s=>$(s).addEventListener("input",calcQuote));
+$("#p30").addEventListener("change",calcQuote);
+$("#pSched").addEventListener("change",()=>{syncFlex();if($("#pSched").value==="Flexible")$("#pFrom").focus()});
+$("#pTo").addEventListener("input",()=>$("#pTo").setCustomValidity($("#pFrom").value&&$("#pTo").value&&$("#pTo").value<=$("#pFrom").value?"End time must be after start time":""));
+function scheduleText(){
+  const flex=$("#pSched").value==="Flexible";
+  return{schedule:$("#pSched").value,
+    timing:flex?`${fmtTime($("#pFrom").value)} – ${fmtTime($("#pTo").value)}`:"-",
+    days30:flex&&$("#p30").checked?"Yes":"No",
+    quote:flex?quoteData():null};
+}
+syncFlex();
 
 /* --- Pricing --- */
 $("#plans").innerHTML=PLANS.map(p=>{

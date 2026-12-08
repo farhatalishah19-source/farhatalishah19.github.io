@@ -728,6 +728,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
 
 <dialog id="profile"><div class="dl" id="profileBody"></div></dialog>
 <div class="toast" id="toast"></div>
+<input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
 <script>
 /* =====================================================================
@@ -737,6 +738,7 @@ const SITE = {
   whatsapp: "923101057732",           // WhatsApp number, digits only with country code
   phoneLabel: "+92 310 1057732",
   email: "zenbeg4@gmail.com",
+  formEndpoint: "send.php",          // server script that emails every form submission
   currency: "Rs.",
   // Shown in the home strip and under the booking form. Use your real numbers.
   stats: [["Free","Demo Class"],["9","Gulf Cities"],["100% Online","Classes"]]
@@ -809,6 +811,15 @@ const initials=t=>t.name.split(" ").map(w=>w[0]).join("").slice(0,2);
 const modeText=()=>"Online on LMS";
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3200)}
 function sendWA(text){window.open(wa(text),"_blank","noopener");toast("Opening WhatsApp. Press send to confirm your request.")}
+/* Email notification: posts the form to the server, which emails it. WhatsApp still opens as before. */
+function notify(form,fields){
+  if(!SITE.formEndpoint)return;
+  fetch(SITE.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({form,fields,website:($("#hpWebsite")||{}).value||""})})
+    .then(r=>r.ok?r.json():Promise.reject(r.status))
+    .then(j=>{if(j&&j.ok)setTimeout(()=>toast("Request received. We will contact you soon."),1500)})
+    .catch(()=>{});
+}
 const iconHTML=s=>s.icon==="urdu"?'<span class="urdu">اردو</span>':ICONS[s.icon];
 
 /* --- Router --- */
@@ -930,6 +941,7 @@ function needSubjects(el){const ok=getSubjects(el).length>0;$("#"+el.id+"E").cla
 buildMulti($("#pSubj"),$("#pSubjE")); buildMulti($("#bSubj"),$("#bSubjE"));
 $("#planForm").onsubmit=e=>{e.preventDefault();
   if(!needSubjects($("#pSubj")))return;
+  notify("Custom Study Plan",{"Grade":$("#pGrade").value,"Subjects":getSubjects($("#pSubj")).join(", "),"Schedule":$("#pSched").value,"WhatsApp":$("#pPhone").value});
   sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${$("#pSched").value}\nWhatsApp: ${$("#pPhone").value}`)};
 
 /* --- Pricing --- */
@@ -953,6 +965,7 @@ $("#bTime").min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,
 $("#bookForm").onsubmit=e=>{e.preventDefault();
   if(!needSubjects($("#bSubj")))return;
   const when=new Date($("#bTime").value).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"});
+  notify("Free Demo Class Booking",{"Selected":$("#bPlan").value||"-","Grade":$("#bGrade").value,"Subjects":getSubjects($("#bSubj")).join(", "),"Preferred time":when,"Name":$("#bName").value,"Phone":$("#bPhone").value,"Email":$("#bEmail").value||"-"});
   sendWA(`Free Demo Class booking - Gulf Home Tutor\n${$("#bPlan").value?$("#bPlan").value+"\n":""}Grade: ${$("#bGrade").value}\nSubjects: ${getSubjects($("#bSubj")).join(", ")}\nPreferred time: ${when}\nName: ${$("#bName").value}\nPhone: ${$("#bPhone").value}${$("#bEmail").value?"\nEmail: "+$("#bEmail").value:""}`)};
 
 /* --- contact bits --- */

@@ -260,6 +260,46 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
   .home-hero{padding:40px 0 80px}
   .cta-band{padding:26px}
 }
+
+/* LMS */
+.btn-lms{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-lms:hover{background:var(--navy);color:#fff}
+.btn-gold{background:#f6c445;color:#10263f}
+.btn-gold:hover{background:#e9b730;box-shadow:0 6px 16px rgba(246,196,69,.4)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.feat .fi{width:48px;height:48px;border-radius:12px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;margin-bottom:12px}
+.feat .fi svg{width:26px;height:26px}
+.feat h3{font-size:20px;color:var(--navy);margin-bottom:4px}
+.feat p{font-size:15px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px;counter-reset:f}
+.flow div{position:relative;background:#fff;border:1px solid var(--line);padding:20px 18px 20px 20px}
+.flow div:first-child{border-radius:var(--r) 0 0 var(--r)}
+.flow div:last-child{border-radius:0 var(--r) var(--r) 0}
+.flow div+div{border-left:0}
+.flow b{display:block;color:var(--teal-dark);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.flow h3{font-size:19px;color:var(--navy);margin-bottom:4px}
+.flow p{font-size:14px;color:var(--muted)}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:22px;list-style:none}
+.benefits li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.benefits li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-btn);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+.lms-band{background:linear-gradient(100deg,var(--navy),var(--teal));color:#fff;border-radius:14px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+.lms-band h2{font-size:clamp(24px,3vw,32px);line-height:1.15}
+.lms-band p{color:#d8e7f2;margin-top:8px}
+.lms-band ul{list-style:none;display:grid;gap:8px;margin-top:14px;font-size:16px}
+.lms-band li::before{content:"✓ ";color:#7fe3e4;font-weight:700}
+.lms-band .acts{display:flex;flex-direction:column;gap:10px}
+.lms-band .acts small{color:#bcd3e4;font-size:13px;text-align:center}
+@media (max-width:1060px){
+  nav.menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(0,0,0,.06)}
+  nav.menu.open{display:flex}
+  nav.menu a.lnk{padding:12px 0;border-bottom:1px solid var(--line)}
+  nav.menu a.lnk.active::after{display:none}
+  nav.menu .btn{margin-top:10px}
+  .burger{display:block}
+}
+@media (max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow div{border-left:1px solid var(--line)!important;border-radius:0!important;margin:0 0 -1px}.lms-band{grid-template-columns:1fr}}
+@media (max-width:600px){.feat-grid,.flow,.benefits{grid-template-columns:1fr}.lms-band{padding:24px}}
 </style>
 </head>
 <body>
@@ -284,6 +324,8 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
       <a href="#subjects" class="lnk" data-nav="subjects">Subjects</a>
       <a href="#how" class="lnk" data-nav="how">How It Works</a>
       <a href="#pricing" class="lnk" data-nav="pricing">Pricing</a>
+      <a href="#lms" class="lnk" data-nav="lms">Online LMS</a>
+      <a href="https://lms.learnexa.tech/login/index.php" class="btn btn-lms" target="_blank" rel="noopener">LMS Login</a>
       <a href="#pricing" class="btn btn-teal" data-book>Book a Tutor</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -301,6 +343,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
         <div class="hero-cta">
           <a href="#tutors" class="btn btn-teal">Find a Tutor</a>
           <a href="#subjects" class="btn btn-outline-w">Explore Subjects</a>
+          <a href="https://lms.learnexa.tech/login/index.php" class="btn btn-gold" target="_blank" rel="noopener">Login to LMS →</a>
         </div>
       </div>
       <div class="hero-art">
@@ -353,6 +396,27 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
       <h2 class="sec">How It Works</h2>
       <p class="lead">Get started with the right tutor in four simple steps.</p>
       <div class="steps" style="text-align:left" data-steps></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="lms-band">
+        <div>
+          <h2>Learn online on our LMS</h2>
+          <p>Attend live online classes, watch uploaded lectures any time, and track your progress with assessments.</p>
+          <ul>
+            <li>Online classes and uploaded lectures</li>
+            <li>Pre-assessment and post-assessment</li>
+            <li>Exam preparation practice</li>
+          </ul>
+        </div>
+        <div class="acts">
+          <a href="https://lms.learnexa.tech/login/index.php" class="btn btn-gold" target="_blank" rel="noopener">Login to LMS →</a>
+          <a href="#lms" class="btn btn-outline-w">See LMS features</a>
+          <small>Students use the login given by their tutor or by us.</small>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -445,6 +509,47 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
   </section>
 </div>
 
+<!-- ================= LMS ================= -->
+<div class="page" data-page="lms">
+  <section class="banner page-banner">
+    <div class="wrap">
+      <h1>Online LMS for Classes, Lectures &amp; Exams</h1>
+      <p class="sub">One learning portal for live online classes, uploaded lectures, assessments and exam preparation.</p>
+      <div class="hero-cta" style="margin-top:20px">
+        <a href="https://lms.learnexa.tech/login/index.php" class="btn btn-gold" target="_blank" rel="noopener">Login to LMS →</a>
+        <a href="#pricing" class="btn btn-outline-w" data-book>Book a Free Demo</a>
+      </div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:44px">
+    <div class="wrap">
+      <h2 class="sec">LMS Features</h2>
+      <p class="lead">Everything a student needs to learn online, in one place.</p>
+      <div class="feat-grid"><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 9 5 2-5 2z"/></svg></div><h3>Online Classes</h3><p>Join live 1-on-1 or group classes from home, on any phone, tablet or laptop.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><h3>Lectures Uploaded</h3><p>Tutors upload lectures, notes and worksheets to the LMS, so your child can watch again and revise whenever needed.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Pre-Assessment</h3><p>A short test before the course starts shows where the student stands, so lessons begin at the right level.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div><h3>Post-Assessment</h3><p>A final test after the course measures how much the student has improved and what still needs work.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8"/></svg></div><h3>Exam Preparation</h3><p>Practice papers, topic tests and revision plans for school boards, IGCSE, IB, SAT and other exams.</p></div><div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Progress Tracking</h3><p>Parents and students can see results from each assessment in one place.</p></div></div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec">How Learning Works on the LMS</h2>
+      <div class="flow"><div><b>Step 1</b><h3>Pre-Assessment</h3><p>Take the starting test to find strengths and gaps.</p></div><div><b>Step 2</b><h3>Classes &amp; Lectures</h3><p>Attend online classes and learn from uploaded lectures.</p></div><div><b>Step 3</b><h3>Exam Preparation</h3><p>Practise with test papers and topic quizzes.</p></div><div><b>Step 4</b><h3>Post-Assessment</h3><p>Take the final test and see the improvement.</p></div></div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec">Benefits for Students &amp; Parents</h2>
+      <ul class="benefits"><li>Learn from home, with no travel time</li><li>Rewatch lectures as many times as needed</li><li>Know the starting level before lessons begin</li><li>See clear before-and-after results</li><li>Practise for exams in one place</li><li>Works on phone, tablet and computer</li><li>Revise at your own pace between classes</li><li>Parents can follow progress easily</li></ul>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h3>Already enrolled?</h3><p>Log in to join your class, watch lectures and take your assessments.</p></div>
+        <a href="https://lms.learnexa.tech/login/index.php" class="btn btn-gold" target="_blank" rel="noopener">Login to LMS →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= HOW IT WORKS ================= -->
 <div class="page" data-page="how">
   <section class="banner page-banner">
@@ -517,7 +622,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
   <div class="wrap">
     <div class="fgrid">
       <div><a href="#home" class="logo">Gulf Home Tutor</a><p style="margin-top:12px;max-width:320px">Personalized 1-on-1 home and online tutoring for families across the Gulf region.</p></div>
-      <div><h5>Explore</h5><ul><li><a href="#tutors">Find Tutors</a></li><li><a href="#subjects">Subjects</a></li><li><a href="#how">How It Works</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h5>Explore</h5><ul><li><a href="#tutors">Find Tutors</a></li><li><a href="#subjects">Subjects</a></li><li><a href="#how">How It Works</a></li><li><a href="#lms">Online LMS</a></li><li><a href="https://lms.learnexa.tech/login/index.php" target="_blank" rel="noopener">LMS Login</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
       <div><h5>Locations</h5><ul><li>Dubai · Abu Dhabi</li><li>Riyadh · Jeddah</li><li>Doha · Kuwait</li><li>Muscat · Manama</li></ul></div>
       <div><h5>Contact</h5><ul><li><a href="#" class="js-wa">WhatsApp: <span class="js-phone"></span></a></li><li><a class="js-mail" href="#"></a></li><li><a href="#pricing" data-book>Book a Tutor</a></li></ul></div>
     </div>
@@ -615,7 +720,7 @@ function sendWA(text){window.open(wa(text),"_blank","noopener");toast("Opening W
 const iconHTML=s=>s.icon==="urdu"?'<span class="urdu">اردو</span>':ICONS[s.icon];
 
 /* --- Router --- */
-const PAGES=["home","tutors","subjects","how","pricing"];
+const PAGES=["home","tutors","subjects","lms","how","pricing"];
 function route(){
   const h=location.hash.slice(1)||"home";
   const page=PAGES.includes(h)?h:"home";
@@ -639,7 +744,7 @@ $("#homeSearch").onsubmit=e=>{e.preventDefault();state.q=$("#homeQ").value.trim(
 const STEPS=[["Tell us your need","Share the grade, subject, curriculum and city through the form or WhatsApp."],
   ["Get matched","We shortlist qualified tutors near you, or online, within 24 hours."],
   ["Free demo class","Try a free 30-minute session with your tutor. No commitment."],
-  ["Start learning","Pick a plan and schedule, with regular progress reports."]];
+  ["Start learning","Pick a plan, then attend classes, watch lectures and take assessments on our LMS."]];
 $$("[data-steps]").forEach(el=>el.innerHTML=STEPS.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(""));
 
 /* --- Find tutors --- */

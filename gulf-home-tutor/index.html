@@ -389,7 +389,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
             <label><input type="radio" name="ttype" value="online"> Online</label>
           </div>
           <h4>Hourly Rate: <span class="range-out" id="rateOut"></span></h4>
-          <input type="range" id="fRate" min="1500" max="5000" step="250" value="5000" aria-label="Maximum hourly rate">
+          <input type="range" id="fRate" min="1000" max="3000" step="250" value="3000" aria-label="Maximum hourly rate">
           <button class="btn btn-teal btn-block" id="applyF">Apply Filters</button>
           <button class="reset" id="resetF">Reset all filters</button>
         </div>
@@ -547,11 +547,11 @@ const SITE = {
 
 /* Pricing plans */
 const PLANS = [
-  {id:"starter",name:"Starter",ideal:"Ideal for weekly support",price:1500,style:"",
+  {id:"starter",name:"Starter",ideal:"Ideal for weekly support",price:1000,style:"",
    features:["1-on-1 Personalized Tutoring","4 hours/month","Flexible schedule","Core Subject Support"]},
-  {id:"standard",name:"Standard",ideal:"Ideal for weekly support",price:2500,style:"pop",badge:"Most Popular",
+  {id:"standard",name:"Standard",ideal:"Ideal for weekly support",price:1500,style:"pop",badge:"Most Popular",
    features:["1-on-1 Tutoring","12 hours/month","Homework Help + Exam Prep","Priority Tutor Matching","Weekly Progress Reports"]},
-  {id:"intensive",name:"Intensive",ideal:"Ideal for weekly + Premium",price:4000,style:"dark",
+  {id:"intensive",name:"Intensive",ideal:"Ideal for weekly + Premium",price:2500,style:"dark",
    features:["1-on-1 Academic Excellence","24 hours/month","Dedicated Tutor","Full Exam Prep (IGCSE/IB/K-12)","Monthly Assessments"]}
 ];
 
@@ -589,15 +589,15 @@ const SUBJECTS = [
 
 /* Tutors — SAMPLE profiles. Replace with your real tutors (name, subjects, experience, rate, cities). */
 const TUTORS = [
-  {name:"Sarah Ahmed",title:"Dr.",gender:"f",subjects:["Mathematics","Science","English"],tags:["Mathematics & Calculus","Physics & Chemistry","English & ESL"],grades:["K-12","High School","College"],exp:10,rate:2500,mode:"both",cities:["Dubai","Abu Dhabi"],note:"Gulf Curriculum Specialist",bio:"PhD in Applied Mathematics. Teaches IGCSE, A-Level and IB Mathematics with a focus on exam technique."},
-  {name:"Muhammad Ali",title:"Qari",gender:"m",subjects:["Quran & Tajweed","Islamic Studies","Arabic","Urdu"],tags:["Quran & Tajweed","Islamic Studies","Arabic & Urdu"],grades:["K-12","High School","College"],exp:12,rate:2500,mode:"both",cities:["Riyadh","Jeddah","Online"],note:"Certified Quran Instructor",bio:"Ijazah-holding Qari teaching Nazra, Tajweed and Hifz to children and adults in Urdu, Arabic and English."},
-  {name:"Aisha Rahman",gender:"f",subjects:["Mathematics","Science","English","Urdu"],tags:["Mathematics & Calculus","Physics & Chemistry","English & ESL","Urdu Language"],grades:["K-12","High School"],exp:10,rate:3000,mode:"both",cities:["Doha","Online"],note:"Gulf Curriculum Specialist",bio:"MSc Physics. Experienced with British and American curricula, Grades 6–12."},
-  {name:"Fatima Noor",gender:"f",subjects:["English","Exam Prep"],tags:["English Literature","IELTS / TOEFL","Creative Writing"],grades:["High School","College","Test Prep"],exp:8,rate:2200,mode:"online",cities:["Online"],note:"IELTS Trainer",bio:"CELTA-certified English teacher specializing in IELTS Academic and General preparation."},
-  {name:"Usman Khan",gender:"m",subjects:["Science","Exam Prep"],tags:["Chemistry","Biology","MDCAT Prep"],grades:["High School","Test Prep"],exp:9,rate:2800,mode:"both",cities:["Kuwait","Online"],note:"FSc & A-Level Science",bio:"Chemistry and Biology tutor for FSc, A-Level and MDCAT entry test preparation."},
-  {name:"Hina Siddiqui",gender:"f",subjects:["Urdu","Islamic Studies","Mathematics"],tags:["Urdu Language","Islamiat","Primary Maths"],grades:["K-12"],exp:7,rate:1500,mode:"home",cities:["Sharjah","Dubai"],note:"Primary Years Specialist",bio:"Patient primary teacher for Urdu, Islamiat and early Maths, KG to Grade 5."},
-  {name:"Omar Farooq",gender:"m",subjects:["Mathematics","Exam Prep","Computer Science"],tags:["SAT Math","AP Calculus","Python"],grades:["High School","Test Prep","College"],exp:11,rate:4000,mode:"both",cities:["Abu Dhabi","Dubai"],note:"American Curriculum Expert",bio:"Engineer and SAT/AP specialist helping students reach top US and UAE universities."},
-  {name:"Maryam Yousuf",title:"Ustadha",gender:"f",subjects:["Quran & Tajweed","Arabic"],tags:["Nazra & Qaida","Tajweed","Hifz"],grades:["K-12","High School"],exp:6,rate:1800,mode:"both",cities:["Muscat","Manama","Online"],note:"Female Quran Teacher",bio:"Teaches Quran reading, Tajweed and Hifz to girls and women, at home or online."},
-  {name:"Bilal Hussain",gender:"m",subjects:["Science","Mathematics"],tags:["Physics","Mathematics","EmSAT"],grades:["High School","Test Prep"],exp:5,rate:2000,mode:"home",cities:["Riyadh"],note:"IGCSE & CBSE Physics",bio:"Physics and Maths for IGCSE, CBSE and EmSAT, with weekly practice tests."}
+  {name:"Sarah Ahmed",title:"Dr.",gender:"f",subjects:["Mathematics","Science","English"],tags:["Mathematics & Calculus","Physics & Chemistry","English & ESL"],grades:["K-12","High School","College"],exp:10,rate:1500,mode:"both",cities:["Dubai","Abu Dhabi"],note:"Gulf Curriculum Specialist",bio:"PhD in Applied Mathematics. Teaches IGCSE, A-Level and IB Mathematics with a focus on exam technique."},
+  {name:"Muhammad Ali",title:"Qari",gender:"m",subjects:["Quran & Tajweed","Islamic Studies","Arabic","Urdu"],tags:["Quran & Tajweed","Islamic Studies","Arabic & Urdu"],grades:["K-12","High School","College"],exp:12,rate:1500,mode:"both",cities:["Riyadh","Jeddah","Online"],note:"Certified Quran Instructor",bio:"Ijazah-holding Qari teaching Nazra, Tajweed and Hifz to children and adults in Urdu, Arabic and English."},
+  {name:"Aisha Rahman",gender:"f",subjects:["Mathematics","Science","English","Urdu"],tags:["Mathematics & Calculus","Physics & Chemistry","English & ESL","Urdu Language"],grades:["K-12","High School"],exp:10,rate:1800,mode:"both",cities:["Doha","Online"],note:"Gulf Curriculum Specialist",bio:"MSc Physics. Experienced with British and American curricula, Grades 6–12."},
+  {name:"Fatima Noor",gender:"f",subjects:["English","Exam Prep"],tags:["English Literature","IELTS / TOEFL","Creative Writing"],grades:["High School","College","Test Prep"],exp:8,rate:1300,mode:"online",cities:["Online"],note:"IELTS Trainer",bio:"CELTA-certified English teacher specializing in IELTS Academic and General preparation."},
+  {name:"Usman Khan",gender:"m",subjects:["Science","Exam Prep"],tags:["Chemistry","Biology","MDCAT Prep"],grades:["High School","Test Prep"],exp:9,rate:1700,mode:"both",cities:["Kuwait","Online"],note:"FSc & A-Level Science",bio:"Chemistry and Biology tutor for FSc, A-Level and MDCAT entry test preparation."},
+  {name:"Hina Siddiqui",gender:"f",subjects:["Urdu","Islamic Studies","Mathematics"],tags:["Urdu Language","Islamiat","Primary Maths"],grades:["K-12"],exp:7,rate:1000,mode:"home",cities:["Sharjah","Dubai"],note:"Primary Years Specialist",bio:"Patient primary teacher for Urdu, Islamiat and early Maths, KG to Grade 5."},
+  {name:"Omar Farooq",gender:"m",subjects:["Mathematics","Exam Prep","Computer Science"],tags:["SAT Math","AP Calculus","Python"],grades:["High School","Test Prep","College"],exp:11,rate:2500,mode:"both",cities:["Abu Dhabi","Dubai"],note:"American Curriculum Expert",bio:"Engineer and SAT/AP specialist helping students reach top US and UAE universities."},
+  {name:"Maryam Yousuf",title:"Ustadha",gender:"f",subjects:["Quran & Tajweed","Arabic"],tags:["Nazra & Qaida","Tajweed","Hifz"],grades:["K-12","High School"],exp:6,rate:1100,mode:"both",cities:["Muscat","Manama","Online"],note:"Female Quran Teacher",bio:"Teaches Quran reading, Tajweed and Hifz to girls and women, at home or online."},
+  {name:"Bilal Hussain",gender:"m",subjects:["Science","Mathematics"],tags:["Physics","Mathematics","EmSAT"],grades:["High School","Test Prep"],exp:5,rate:1200,mode:"home",cities:["Riyadh"],note:"IGCSE & CBSE Physics",bio:"Physics and Maths for IGCSE, CBSE and EmSAT, with weekly practice tests."}
 ];
 const CITIES = ["Dubai","Abu Dhabi","Sharjah","Riyadh","Jeddah","Doha","Kuwait","Muscat","Manama","Online"];
 const GRADES = ["K-12","High School","College","Test Prep"];
@@ -643,7 +643,7 @@ const STEPS=[["Tell us your need","Share the grade, subject, curriculum and city
 $$("[data-steps]").forEach(el=>el.innerHTML=STEPS.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(""));
 
 /* --- Find tutors --- */
-const state={subj:new Set(),grade:new Set(),loc:new Set(),type:"any",rate:5000,q:"",sort:"exp"};
+const state={subj:new Set(),grade:new Set(),loc:new Set(),type:"any",rate:3000,q:"",sort:"exp"};
 const SUBJ_FILTERS=["Quran & Tajweed","Mathematics","Science","English","Urdu","Arabic","Exam Prep","Computer Science","Islamic Studies"];
 function pills(el,items,set){
   el.innerHTML=items.map(i=>`<button type="button" class="pill" data-v="${esc(i)}">${i}</button>`).join("");
@@ -654,13 +654,13 @@ pills($("#fGrade"),GRADES,state.grade);
 $("#fLoc").innerHTML=CITIES.map(c=>`<label><input type="checkbox" value="${c}"> ${c}</label>`).join("");
 $("#fLoc").onchange=e=>{const v=e.target.value;e.target.checked?state.loc.add(v):state.loc.delete(v);renderTutors()};
 $$("input[name=ttype]").forEach(r=>r.onchange=()=>{state.type=r.value;renderTutors()});
-const rateLbl=()=>$("#rateOut").textContent=`${money(1500)} – ${money(state.rate)}${state.rate>=5000?"+":""}/hr`;
+const rateLbl=()=>$("#rateOut").textContent=`${money(1000)} – ${money(state.rate)}${state.rate>=3000?"+":""}/hr`;
 $("#fRate").oninput=e=>{state.rate=+e.target.value;rateLbl();renderTutors()};
 $("#sort").onchange=e=>{state.sort=e.target.value;renderTutors()};
 $("#applyF").onclick=()=>{renderTutors();document.getElementById("tgrid").scrollIntoView({behavior:"smooth",block:"start"})};
-$("#resetF").onclick=()=>{state.subj.clear();state.grade.clear();state.loc.clear();state.type="any";state.rate=5000;state.q="";
+$("#resetF").onclick=()=>{state.subj.clear();state.grade.clear();state.loc.clear();state.type="any";state.rate=3000;state.q="";
   $$(".pill.on").forEach(p=>p.classList.remove("on"));$$("#fLoc input").forEach(c=>c.checked=false);
-  $("input[name=ttype][value=any]").checked=true;$("#fRate").value=5000;$("#homeQ").value="";rateLbl();renderTutors()};
+  $("input[name=ttype][value=any]").checked=true;$("#fRate").value=3000;$("#homeQ").value="";rateLbl();renderTutors()};
 function setSubject(s){state.subj.clear();state.subj.add(s);$$("#fSubject .pill").forEach(p=>p.classList.toggle("on",p.dataset.v===s))}
 
 function renderTutors(){

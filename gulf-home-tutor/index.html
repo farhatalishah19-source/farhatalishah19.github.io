@@ -337,6 +337,18 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
 .lms-fee p{color:var(--muted);font-size:15px;margin-top:2px}
 .lms-fee .amt{font-size:34px;font-weight:700;color:var(--navy);line-height:1;text-align:right}
 .lms-fee .amt small{display:block;font-size:14px;font-weight:600;color:var(--teal-dark);margin-top:6px}
+
+.chk-group{display:flex;flex-wrap:wrap;gap:6px}
+.chk{position:relative;cursor:pointer}
+.chk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chk span{display:inline-block;border:1px solid #cdd6e0;background:#fff;border-radius:6px;padding:5px 11px;font-size:14px;font-weight:500;transition:all .15s}
+.chk:hover span{border-color:var(--teal-btn)}
+.chk input:checked+span{background:var(--teal-btn);border-color:var(--teal-btn);color:#fff}
+.chk input:checked+span::before{content:"✓ "}
+.chk input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+.chk-hint{font-size:12px;color:var(--muted);font-weight:400}
+.chk-err{display:none;font-size:13px;color:#b3261e;font-weight:600}
+.chk-err.on{display:block}
 </style>
 </head>
 <body>
@@ -529,7 +541,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
         <p class="s">Get matched with a specialized tutor</p>
         <form id="planForm">
           <div class="field"><label for="pGrade">Student Grade / Class</label><input id="pGrade" required placeholder="e.g. Grade 7"></div>
-          <div class="field"><label for="pSubj">Subject / Curriculum</label><select id="pSubj" required></select></div>
+          <div class="field"><label id="pSubjL">Subjects / Curriculum <span class="chk-hint">(pick one or more)</span></label><div class="chk-group" id="pSubj" role="group" aria-labelledby="pSubjL"></div><div class="chk-err" id="pSubjE">Please select at least one subject.</div></div>
           <div class="field"><label for="pSched">Preferred Schedule</label>
             <select id="pSched" required><option value="">Select…</option><option>Weekdays – Morning</option><option>Weekdays – Afternoon</option><option>Weekdays – Evening</option><option>Weekends</option><option>Flexible</option></select></div>
           <div class="field"><label for="pPhone">WhatsApp Number</label><input id="pPhone" type="tel" required placeholder="+971 …"></div>
@@ -679,7 +691,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
         <form id="bookForm">
           <div class="field"><label for="bGrade">Step 1: Student Grade</label>
             <select id="bGrade" required><option value="">Select grade…</option><option>KG / Early Years</option><option>Grade 1-5</option><option>Grade 6-8</option><option>Grade 9-10 / GCSE / IGCSE / O Level</option><option>Grade 11-12 / A Level / IB DP</option><option>College / University</option><option>Adult learner</option></select></div>
-          <div class="field"><label for="bSubj">Step 2: Subject</label><select id="bSubj" required></select></div>
+          <div class="field"><label id="bSubjL">Step 2: Subjects <span class="chk-hint">(pick one or more)</span></label><div class="chk-group" id="bSubj" role="group" aria-labelledby="bSubjL"></div><div class="chk-err" id="bSubjE">Please select at least one subject.</div></div>
           <div class="field"><label for="bTime">Step 3: Preferred Time</label><input id="bTime" type="datetime-local" required></div>
           <div class="field"><label>Step 4: Contact Details</label>
             <input id="bName" required placeholder="Parent/Student Name" style="margin-bottom:8px">
@@ -895,7 +907,7 @@ function openProfile(i){
 function bookTutor(t){
   if($("#profile").open)$("#profile").close();
   location.hash="pricing";
-  const s=t.subjects[0]; $("#bSubj").value=s;
+  setSubjects($("#bSubj"),[t.subjects[0]]);
   $("#bPlan").value=`Tutor: ${t.name}`;
   $("#planNote").style.display="block";$("#planNote").innerHTML=`Booking a free trial with <b>${esc(t.name)}</b>`;
   setTimeout(()=>$("#bGrade").focus(),100);
@@ -906,10 +918,19 @@ $("#sgrid").innerHTML=SUBJECTS.map(s=>`
   <div class="scard"><div class="hd">${s.icon==="urdu"?'<span class="urdu">اردو</span>':ICONS[s.icon]}<h3>${s.key}</h3></div>
   <div class="tags">${s.curricula.map(c=>`<span>${c}</span>`).join("")}</div>
   <p>${s.desc}</p><a class="more" href="#tutors" data-subj="${esc(s.key)}">View Tutors →</a></div>`).join("");
-const subjOpts='<option value="">Select subject…</option>'+SUBJECTS.map(s=>`<option>${s.key}</option>`).join("")+"<option>Other / Multiple</option>";
-$("#pSubj").innerHTML=subjOpts; $("#bSubj").innerHTML=subjOpts;
+/* multi-select subject chips */
+const SUBJ_CHOICES=[...SUBJECTS.map(s=>s.key),"Other"];
+function buildMulti(el,errEl){
+  el.innerHTML=SUBJ_CHOICES.map(s=>`<label class="chk"><input type="checkbox" value="${esc(s)}"><span>${s}</span></label>`).join("");
+  el.addEventListener("change",()=>{if(getSubjects(el).length)errEl.classList.remove("on")});
+}
+const getSubjects=el=>[...el.querySelectorAll("input:checked")].map(i=>i.value);
+const setSubjects=(el,arr)=>{el.querySelectorAll("input").forEach(i=>i.checked=arr.includes(i.value));$("#"+el.id+"E").classList.remove("on")};
+function needSubjects(el){const ok=getSubjects(el).length>0;$("#"+el.id+"E").classList.toggle("on",!ok);if(!ok)el.querySelector("input").focus();return ok}
+buildMulti($("#pSubj"),$("#pSubjE")); buildMulti($("#bSubj"),$("#bSubjE"));
 $("#planForm").onsubmit=e=>{e.preventDefault();
-  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubject: ${$("#pSubj").value}\nSchedule: ${$("#pSched").value}\nWhatsApp: ${$("#pPhone").value}`)};
+  if(!needSubjects($("#pSubj")))return;
+  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${$("#pSched").value}\nWhatsApp: ${$("#pPhone").value}`)};
 
 /* --- Pricing --- */
 $("#plans").innerHTML=PLANS.map(p=>{
@@ -930,8 +951,9 @@ function clearPlan(){$("#bPlan").value="";$("#planNote").style.display="none"}
 const now=new Date();now.setMinutes(0,0,0);now.setHours(now.getHours()+2);
 $("#bTime").min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,16);
 $("#bookForm").onsubmit=e=>{e.preventDefault();
+  if(!needSubjects($("#bSubj")))return;
   const when=new Date($("#bTime").value).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"});
-  sendWA(`Free Demo Class booking - Gulf Home Tutor\n${$("#bPlan").value?$("#bPlan").value+"\n":""}Grade: ${$("#bGrade").value}\nSubject: ${$("#bSubj").value}\nPreferred time: ${when}\nName: ${$("#bName").value}\nPhone: ${$("#bPhone").value}${$("#bEmail").value?"\nEmail: "+$("#bEmail").value:""}`)};
+  sendWA(`Free Demo Class booking - Gulf Home Tutor\n${$("#bPlan").value?$("#bPlan").value+"\n":""}Grade: ${$("#bGrade").value}\nSubjects: ${getSubjects($("#bSubj")).join(", ")}\nPreferred time: ${when}\nName: ${$("#bName").value}\nPhone: ${$("#bPhone").value}${$("#bEmail").value?"\nEmail: "+$("#bEmail").value:""}`)};
 
 /* --- contact bits --- */
 $$(".js-wa").forEach(a=>{a.href=wa("Assalam o Alaikum! I'd like to find a tutor.");a.target="_blank";a.rel="noopener"});

@@ -290,7 +290,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
 .lms-band li::before{content:"✓ ";color:#7fe3e4;font-weight:700}
 .lms-band .acts{display:flex;flex-direction:column;gap:10px}
 .lms-band .acts small{color:#bcd3e4;font-size:13px;text-align:center}
-@media (max-width:1060px){
+@media (max-width:1320px){
   nav.menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(0,0,0,.06)}
   nav.menu.open{display:flex}
   nav.menu a.lnk{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -375,6 +375,52 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
 .quote .muted{color:var(--muted)}
 .quote small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
 .opt30:has(input:checked){border-color:var(--teal-btn);box-shadow:0 0 0 2px rgba(27,166,168,.18)}
+
+/* Teachers portal */
+.teach-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.conduct{background:#fff;border:1px solid var(--line);border-top:5px solid #c2485a;border-radius:var(--r);box-shadow:var(--shadow);padding:22px;position:sticky;top:92px}
+.conduct h2{font-size:23px;color:var(--navy);line-height:1.2}
+.conduct h3{font-size:18px;color:var(--navy);margin:18px 0 8px}
+.conduct .s{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.rules{list-style:none;display:grid;gap:10px}
+.rules li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
+.rules li::before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;background:#c2485a;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+.rules b{color:var(--navy)}
+.mini-steps{padding-left:20px;display:grid;gap:6px;font-size:15px;color:var(--ink)}
+.portal{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.ptabs button{background:#f5f8fb;border:0;padding:14px;font-weight:600;font-size:16px;cursor:pointer;color:var(--muted)}
+.ptabs button.on{background:#fff;color:var(--navy);box-shadow:inset 0 -3px 0 var(--teal-btn)}
+.pform{padding:20px 22px 24px}
+.pform h3.fh{font-size:18px;color:var(--navy);margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.pform h3.fh:first-child{margin-top:0;padding-top:0;border-top:0}
+.pform h3.fh small{font-size:13px;font-weight:500;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.field input[type=file]{padding:7px;background:#f9fbfc}
+.form-msg{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:15px}
+.form-msg.err{background:#fbe0de;color:#8a1c14}
+.form-msg.ok{background:#d8f3e3;color:#145c37}
+.dash{padding:22px}
+.status{display:inline-block;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin:6px 0 10px}
+.st-pending{background:#fff1cc;color:#7a5a00}.st-approved{background:#d8f3e3;color:#145c37}.st-rejected{background:#fbe0de;color:#8a1c14}
+.dash .box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:15px}
+/* consent */
+.consent{margin:4px 0 12px}
+.consent details{font-size:14px;margin-top:6px}
+.consent summary{cursor:pointer;color:var(--teal-dark);font-weight:600;padding:2px 0}
+.policy{list-style:none;display:grid;gap:8px;margin-top:8px}
+.policy li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.policy li::before{content:"✓";flex:none;color:var(--teal-btn);font-weight:700}
+.safety{background:#fff;border:1px solid var(--line);border-left:5px solid #c2485a;border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px}
+.safety h2{font-size:24px;color:var(--navy);margin-bottom:10px}
+.safety .policy li{font-size:16px}
+@media (max-width:1000px){.teach-layout{grid-template-columns:1fr}.conduct{position:static}}
+@media (max-width:560px){.two{grid-template-columns:1fr}.pform{padding:16px}}
+
+header .wrap{max-width:1340px}
+nav.menu{gap:20px}
+nav.menu a{white-space:nowrap}
+.logo{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -400,6 +446,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
       <a href="#how" class="lnk" data-nav="how">How It Works</a>
       <a href="#pricing" class="lnk" data-nav="pricing">Pricing</a>
       <a href="#lms" class="lnk" data-nav="lms">Online LMS</a>
+      <a href="#teach" class="lnk" data-nav="teach">For Teachers</a>
       <a href="https://lms.learnexa.tech/login/index.php" class="btn btn-lms" target="_blank" rel="noopener">LMS Login</a>
       <a href="#pricing" class="btn btn-teal" data-book>Book a Tutor</a>
     </nav>
@@ -521,7 +568,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
         <div class="fb">
           <h4>Subject</h4><div class="pills" id="fSubject"></div>
           <h4>Grade Level</h4><div class="pills" id="fGrade"></div>
-          <h4>Tutor's Location</h4><div class="checks" id="fLoc"></div>
+          <h4>Available On</h4><div class="pills" id="fDay"></div>
           <h4>Hourly Rate: <span class="range-out" id="rateOut"></span></h4>
           <input type="range" id="fRate" min="1000" max="3000" step="250" value="3000" aria-label="Maximum hourly rate">
           <button class="btn btn-teal btn-block" id="applyF">Apply Filters</button>
@@ -585,6 +632,10 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
             <div class="quote" id="quote" aria-live="polite"></div>
           </div>
           <div class="field"><label for="pPhone">WhatsApp Number</label><input id="pPhone" type="tel" required placeholder="+971 …"></div>
+          <div class="consent">
+            <label class="opt30" for="pConsent"><input type="checkbox" id="pConsent" required><span><b>I agree to the Student Safety Policy</b><small>Classes are recorded and monitored 24/7. Teachers never share or ask for personal details. Harassment leads to strict action against the teacher.</small></span></label>
+            <details><summary>Read the Student Safety Policy</summary><ul class="policy" data-policy></ul></details>
+          </div>
           <button class="btn btn-teal btn-block" type="submit">Get Custom Study Plan</button>
         </form>
         <div class="fineprint"><span style="color:var(--teal-btn)">✔</span> Free 1st Assessment • Certified Tutors</div>
@@ -671,6 +722,115 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
   </section>
 </div>
 
+<!-- ================= TEACHERS ================= -->
+<div class="page" data-page="teach">
+  <section class="banner page-banner">
+    <div class="wrap">
+      <h1>Teach With Gulf Home Tutor</h1>
+      <p class="sub">Register as an online tutor. Our admin team checks your degree and CNIC. Once approved, your subjects, timing and availability appear on our website.</p>
+      <div class="crumbs"><a href="#home">Home</a> &nbsp;›&nbsp; For Teachers</div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:36px">
+    <div class="wrap teach-layout">
+      <aside class="conduct">
+        <h2>Teacher Code of Conduct</h2>
+        <p class="s">Every teacher must accept these rules before registering.</p>
+        <ul class="rules">
+          <li><span><b>All classes are online on our LMS.</b> There are no in-person classes or home visits.</span></li>
+          <li><span><b>All lectures are recorded and monitored 24/7.</b></span></li>
+          <li><span><b>Never share your personal details</b> (phone, WhatsApp, email, social media or address) in a live class or anywhere with students.</span></li>
+          <li><span><b>Never ask a student or parent for their personal details</b>, or to contact you outside the LMS.</span></li>
+          <li><span><b>Zero tolerance for harassment.</b> Any form of harassment leads to immediate termination and legal action.</span></li>
+          <li><span><b>Immediate termination</b> if anything against these rules is found in a recording or reported.</span></li>
+        </ul>
+        <h3>How approval works</h3>
+        <ol class="mini-steps">
+          <li>Register and upload your current degree and CNIC.</li>
+          <li>Our admin team reviews your details and documents.</li>
+          <li>Once approved, your profile, timing and availability show on Find Tutors.</li>
+        </ol>
+        <p class="s" style="margin-top:12px">Your phone number, email, CNIC and documents are only seen by our admin team and are never shown on the website. Only your first name and last initial appear.</p>
+      </aside>
+
+      <div class="portal">
+        <div class="ptabs" role="tablist">
+          <button type="button" role="tab" data-ptab="register" class="on">Register</button>
+          <button type="button" role="tab" data-ptab="login">Teacher Login</button>
+        </div>
+
+        <form id="tReg" class="pform" enctype="multipart/form-data">
+          <h3 class="fh">1. Personal details <small>(private, admin only)</small></h3>
+          <div class="two">
+            <div class="field"><label for="tName">Full name</label><input id="tName" name="name" required minlength="3" maxlength="80" autocomplete="name"></div>
+            <div class="field"><label for="tTitle">Title (optional)</label><select id="tTitle" name="title"><option value="">None</option><option>Dr.</option><option>Prof.</option><option>Qari</option><option>Hafiz</option><option>Ustadh</option><option>Ustadha</option></select></div>
+            <div class="field"><label for="tEmail">Email</label><input id="tEmail" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+            <div class="field"><label for="tPhone">Phone / WhatsApp</label><input id="tPhone" name="phone" type="tel" required pattern="\+?[0-9 \-]{8,20}" placeholder="+92 3xx xxxxxxx" autocomplete="tel"></div>
+            <div class="field"><label for="tCnic">CNIC number</label><input id="tCnic" name="cnic" required pattern="\d{5}-?\d{7}-?\d" placeholder="12345-1234567-1" inputmode="numeric"></div>
+            <div class="field"><label for="tGender">Gender</label><select id="tGender" name="gender" required><option value="">Select…</option><option>Female</option><option>Male</option></select></div>
+            <div class="field"><label for="tPass">Create a password</label><input id="tPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+            <div class="field"><label for="tInst">University / institute</label><input id="tInst" name="institute" maxlength="120"></div>
+          </div>
+
+          <h3 class="fh">2. Teaching profile <small>(shown on the website after approval)</small></h3>
+          <div class="field"><label id="tSubjL">Subjects you teach <span class="chk-hint">(pick one or more)</span></label><div class="chk-group" id="tSubj" role="group" aria-labelledby="tSubjL"></div><div class="chk-err" id="tSubjE">Please select at least one subject.</div></div>
+          <div class="field"><label id="tGradeL">Grade levels <span class="chk-hint">(pick one or more)</span></label><div class="chk-group" id="tGrade" role="group" aria-labelledby="tGradeL"></div><div class="chk-err" id="tGradeE">Please select at least one grade level.</div></div>
+          <div class="two">
+            <div class="field"><label for="tExp">Years of teaching experience</label><input id="tExp" name="experience" type="number" min="0" max="50" required></div>
+            <div class="field"><label for="tDegree">Current degree</label><input id="tDegree" name="degree" required maxlength="120" placeholder="e.g. MSc Physics"></div>
+          </div>
+          <div class="field"><label for="tBio">About your teaching (optional)</label><textarea id="tBio" name="bio" rows="3" maxlength="600" placeholder="Your teaching style, curricula you know, results. Do not write any contact details."></textarea></div>
+
+          <h3 class="fh">3. Timing &amp; availability <small>(shown on the website)</small></h3>
+          <div class="field"><label id="tDaysL">Available days</label><div class="chk-group" id="tDays" role="group" aria-labelledby="tDaysL"></div><div class="chk-err" id="tDaysE">Please select at least one day.</div></div>
+          <div class="two">
+            <div class="field"><label>Available timing</label><div class="time-row"><label for="tFrom">From<input id="tFrom" name="from" type="time" step="900" required></label><label for="tTo">To<input id="tTo" name="to" type="time" step="900" required></label></div></div>
+            <div class="field"><label for="tTz">Time zone</label><select id="tTz" name="tz" required></select></div>
+          </div>
+
+          <h3 class="fh">4. Documents <small>(PDF, JPG or PNG, up to 5 MB each, admin only)</small></h3>
+          <div class="field"><label for="tDeg">Current degree (certificate or transcript)</label><input id="tDeg" name="degree_doc" type="file" accept=".pdf,.jpg,.jpeg,.png" required></div>
+          <div class="two">
+            <div class="field"><label for="tCnicF">CNIC front</label><input id="tCnicF" name="cnic_front" type="file" accept=".pdf,.jpg,.jpeg,.png" required></div>
+            <div class="field"><label for="tCnicB">CNIC back</label><input id="tCnicB" name="cnic_back" type="file" accept=".pdf,.jpg,.jpeg,.png" required></div>
+          </div>
+
+          <h3 class="fh">5. Agreement</h3>
+          <label class="opt30" for="tConduct"><input type="checkbox" id="tConduct" name="conduct" value="yes" required><span><b>I agree to the Teacher Code of Conduct</b><small>I understand that all lectures are recorded and monitored 24/7. I will not share my personal details or ask students for theirs. Any violation or harassment leads to immediate termination and legal action.</small></span></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button class="btn btn-teal btn-block" type="submit" style="margin-top:14px" id="tRegBtn">Submit for approval</button>
+          <div class="form-msg" id="tRegMsg" hidden></div>
+        </form>
+
+        <form id="tLogin" class="pform" hidden>
+          <h3 class="fh">Teacher login</h3>
+          <div class="field"><label for="lEmail">Email</label><input id="lEmail" name="email" type="email" required autocomplete="username"></div>
+          <div class="field"><label for="lPass">Password</label><input id="lPass" name="password" type="password" required autocomplete="current-password"></div>
+          <button class="btn btn-teal btn-block" type="submit" id="tLoginBtn">Log in</button>
+          <div class="form-msg" id="tLoginMsg" hidden></div>
+        </form>
+
+        <div class="dash" id="tDash" hidden>
+          <h3 style="font-size:22px;color:var(--navy)">Welcome, <span id="dName"></span></h3>
+          <span class="status" id="dStatus"></span>
+          <div class="box" id="dInfo"></div>
+          <form id="tAvail">
+            <h3 class="fh" style="border:0;padding:0;margin:10px 0">Your timing &amp; availability</h3>
+            <div class="field"><label id="aDaysL">Available days</label><div class="chk-group" id="aDays" role="group" aria-labelledby="aDaysL"></div></div>
+            <div class="two">
+              <div class="field"><label>Timing</label><div class="time-row"><label for="aFrom">From<input id="aFrom" name="from" type="time" step="900" required></label><label for="aTo">To<input id="aTo" name="to" type="time" step="900" required></label></div></div>
+              <div class="field"><label for="aTz">Time zone</label><select id="aTz" name="tz" required></select></div>
+            </div>
+            <button class="btn btn-teal" type="submit">Save availability</button>
+            <button class="btn btn-outline" type="button" id="tLogout" style="margin-left:6px">Log out</button>
+            <div class="form-msg" id="tAvailMsg" hidden></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= HOW IT WORKS ================= -->
 <div class="page" data-page="how">
   <section class="banner page-banner">
@@ -683,6 +843,15 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
   <section class="block" style="padding-top:36px">
     <div class="wrap">
       <div class="steps" data-steps style="margin-top:0"></div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="safety" id="safety">
+        <h2>Student Safety Policy</h2>
+        <p class="lead" style="margin:-4px 0 12px">Every student or parent agrees to this policy when booking a class.</p>
+        <ul class="policy" data-policy></ul>
+      </div>
     </div>
   </section>
   <section class="block" style="padding-top:0">
@@ -740,6 +909,10 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
           </div>
           <input type="hidden" id="bPlan">
           <div id="planNote" style="display:none;font-size:14px;background:var(--teal-soft);border-radius:6px;padding:8px 10px;margin-bottom:10px"></div>
+          <div class="consent">
+            <label class="opt30" for="bConsent"><input type="checkbox" id="bConsent" required><span><b>I agree to the Student Safety Policy</b><small>Classes are recorded and monitored 24/7. Teachers never share or ask for personal details. Harassment leads to strict action against the teacher.</small></span></label>
+            <details><summary>Read the Student Safety Policy</summary><ul class="policy" data-policy></ul></details>
+          </div>
           <button class="btn btn-teal btn-block" type="submit">Schedule Free Demo Class</button>
           <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">Demo class is free. Fee is paid in advance only after you confirm.</p>
         </form>
@@ -754,7 +927,7 @@ dialog::backdrop{background:rgba(15,47,82,.6)}
   <div class="wrap">
     <div class="fgrid">
       <div><a href="#home" class="logo">Gulf Home Tutor</a><p style="margin-top:12px;max-width:320px">Personalized 1-on-1 home and online tutoring for families across the Gulf region.</p></div>
-      <div><h5>Explore</h5><ul><li><a href="#tutors">Find Tutors</a></li><li><a href="#subjects">Subjects</a></li><li><a href="#how">How It Works</a></li><li><a href="#lms">Online LMS</a></li><li><a href="https://lms.learnexa.tech/login/index.php" target="_blank" rel="noopener">LMS Login</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h5>Explore</h5><ul><li><a href="#tutors">Find Tutors</a></li><li><a href="#subjects">Subjects</a></li><li><a href="#how">How It Works</a></li><li><a href="#lms">Online LMS</a></li><li><a href="#teach">Teacher Registration</a></li><li><a href="https://lms.learnexa.tech/login/index.php" target="_blank" rel="noopener">LMS Login</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
       <div><h5>Locations</h5><ul><li>Dubai · Abu Dhabi</li><li>Riyadh · Jeddah</li><li>Doha · Kuwait</li><li>Muscat · Manama</li></ul></div>
       <div><h5>Contact</h5><ul><li><a href="#" class="js-wa">WhatsApp: <span class="js-phone"></span></a></li><li><a class="js-mail" href="#"></a></li><li><a href="#pricing" data-book>Book a Tutor</a></li></ul></div>
     </div>
@@ -779,6 +952,7 @@ const SITE = {
   phoneLabel: "+92 310 1057732",
   email: "zenbeg4@gmail.com",
   formEndpoint: "send.php",          // server script that emails every form submission
+  api: "api.php",                    // teacher registration, login and approved-teacher list
   currency: "Rs.",
   // Shown in the home strip and under the booking form. Use your real numbers.
   stats: [["Free","Demo Class"],["9","Gulf Cities"],["100% Online","Classes"]]
@@ -827,7 +1001,7 @@ const SUBJECTS = [
 ];
 
 /* Tutors — SAMPLE profiles. Replace with your real tutors (name, subjects, experience, rate, cities). */
-const TUTORS = [
+let TUTORS = [
   {name:"Sarah Ahmed",title:"Dr.",gender:"f",subjects:["Mathematics","Science","English"],tags:["Mathematics & Calculus","Physics & Chemistry","English & ESL"],grades:["K-12","High School","College"],exp:10,rate:1500,mode:"online",cities:["Dubai","Abu Dhabi"],note:"Gulf Curriculum Specialist",bio:"PhD in Applied Mathematics. Teaches IGCSE, A-Level and IB Mathematics with a focus on exam technique."},
   {name:"Muhammad Ali",title:"Qari",gender:"m",subjects:["Quran & Tajweed","Islamic Studies","Arabic","Urdu"],tags:["Quran & Tajweed","Islamic Studies","Arabic & Urdu"],grades:["K-12","High School","College"],exp:12,rate:1500,mode:"online",cities:["Riyadh","Jeddah","Online"],note:"Certified Quran Instructor",bio:"Ijazah-holding Qari teaching Nazra, Tajweed and Hifz to children and adults in Urdu, Arabic and English."},
   {name:"Aisha Rahman",gender:"f",subjects:["Mathematics","Science","English","Urdu"],tags:["Mathematics & Calculus","Physics & Chemistry","English & ESL","Urdu Language"],grades:["K-12","High School"],exp:10,rate:1800,mode:"online",cities:["Doha","Online"],note:"Gulf Curriculum Specialist",bio:"MSc Physics. Experienced with British and American curricula, Grades 6–12."},
@@ -838,7 +1012,14 @@ const TUTORS = [
   {name:"Maryam Yousuf",title:"Ustadha",gender:"f",subjects:["Quran & Tajweed","Arabic"],tags:["Nazra & Qaida","Tajweed","Hifz"],grades:["K-12","High School"],exp:6,rate:1100,mode:"online",cities:["Muscat","Manama","Online"],note:"Female Quran Teacher",bio:"Teaches Quran reading, Tajweed and Hifz to girls and women, at home or online."},
   {name:"Bilal Hussain",gender:"m",subjects:["Science","Mathematics"],tags:["Physics","Mathematics","EmSAT"],grades:["High School","Test Prep"],exp:5,rate:1200,mode:"online",cities:["Riyadh"],note:"IGCSE & CBSE Physics",bio:"Physics and Maths for IGCSE, CBSE and EmSAT, with weekly practice tests."}
 ];
-const CITIES = ["Dubai","Abu Dhabi","Sharjah","Riyadh","Jeddah","Doha","Kuwait","Muscat","Manama","Online"];
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const TZ_LABELS = {PKT:"Pakistan time (PKT, UTC+5)",GST:"UAE / Oman time (GST, UTC+4)",AST:"Saudi / Qatar / Kuwait / Bahrain time (AST, UTC+3)"};
+/* sample availability for the sample profiles above */
+const SAMPLE_AVAIL = [["Mon","Tue","Wed","Thu","Fri"],["Mon","Wed","Fri","Sat"],["Sat","Sun"],["Mon","Tue","Wed","Thu","Fri","Sat"],["Tue","Thu","Sat"],["Mon","Tue","Wed","Thu","Fri"],["Fri","Sat","Sun"],["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],["Mon","Wed","Fri"]];
+const SAMPLE_TIMES = [["16:00","20:00"],["15:00","19:00"],["10:00","14:00"],["17:00","21:00"],["18:00","22:00"],["14:00","18:00"],["16:00","21:00"],["09:00","13:00"],["17:00","20:00"]];
+TUTORS.forEach((t,i)=>{t.avail={days:SAMPLE_AVAIL[i%SAMPLE_AVAIL.length],from:SAMPLE_TIMES[i%SAMPLE_TIMES.length][0],to:SAMPLE_TIMES[i%SAMPLE_TIMES.length][1],tz:"GST"}});
+function daysText(d){const s=DAYS.filter(x=>d.includes(x));if(s.length===7)return"Every day";const k=s.join(",");if(k==="Mon,Tue,Wed,Thu,Fri")return"Mon–Fri";if(k==="Sat,Sun")return"Weekends";if(k==="Mon,Tue,Wed,Thu,Fri,Sat")return"Mon–Sat";return s.join(", ")}
+function availText(a){if(!a||!a.days||!a.days.length)return"";return`${daysText(a.days)} · ${fmtTime(a.from)}–${fmtTime(a.to)} ${a.tz||""}`.trim()}
 const GRADES = ["K-12","High School","College","Test Prep"];
 const PALETTE = ["#1ba6a8","#123a63","#1a7f8e","#3f6fa0","#8a5a9e","#b86b3d","#2f8f6a","#c2485a","#5a6fb8"];
 
@@ -863,7 +1044,7 @@ function notify(form,fields){
 const iconHTML=s=>s.icon==="urdu"?'<span class="urdu">اردو</span>':ICONS[s.icon];
 
 /* --- Router --- */
-const PAGES=["home","tutors","subjects","lms","how","pricing"];
+const PAGES=["home","tutors","subjects","lms","teach","how","pricing"];
 function route(){
   const h=location.hash.slice(1)||"home";
   const page=PAGES.includes(h)?h:"home";
@@ -891,7 +1072,7 @@ const STEPS=[["Tell us your need","Share the grade, subject, curriculum and city
 $$("[data-steps]").forEach(el=>el.innerHTML=STEPS.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(""));
 
 /* --- Find tutors --- */
-const state={subj:new Set(),grade:new Set(),loc:new Set(),type:"any",rate:3000,q:"",sort:"exp"};
+const state={subj:new Set(),grade:new Set(),day:new Set(),type:"any",rate:3000,q:"",sort:"exp"};
 const SUBJ_FILTERS=["Quran & Tajweed","Mathematics","Science","English","Urdu","Arabic","Exam Prep","Computer Science","Islamic Studies"];
 function pills(el,items,set){
   el.innerHTML=items.map(i=>`<button type="button" class="pill" data-v="${esc(i)}">${i}</button>`).join("");
@@ -899,14 +1080,13 @@ function pills(el,items,set){
 }
 pills($("#fSubject"),SUBJ_FILTERS,state.subj);
 pills($("#fGrade"),GRADES,state.grade);
-$("#fLoc").innerHTML=CITIES.map(c=>`<label><input type="checkbox" value="${c}"> ${c}</label>`).join("");
-$("#fLoc").onchange=e=>{const v=e.target.value;e.target.checked?state.loc.add(v):state.loc.delete(v);renderTutors()};
+pills($("#fDay"),DAYS,state.day);
 const rateLbl=()=>$("#rateOut").textContent=`${money(1000)} – ${money(state.rate)}${state.rate>=3000?"+":""}/hr`;
 $("#fRate").oninput=e=>{state.rate=+e.target.value;rateLbl();renderTutors()};
 $("#sort").onchange=e=>{state.sort=e.target.value;renderTutors()};
 $("#applyF").onclick=()=>{renderTutors();document.getElementById("tgrid").scrollIntoView({behavior:"smooth",block:"start"})};
-$("#resetF").onclick=()=>{state.subj.clear();state.grade.clear();state.loc.clear();state.type="any";state.rate=3000;state.q="";
-  $$(".pill.on").forEach(p=>p.classList.remove("on"));$$("#fLoc input").forEach(c=>c.checked=false);
+$("#resetF").onclick=()=>{state.subj.clear();state.grade.clear();state.day.clear();state.type="any";state.rate=3000;state.q="";
+  $$(".pill.on").forEach(p=>p.classList.remove("on"));
   $("#fRate").value=3000;$("#homeQ").value="";rateLbl();renderTutors()};
 function setSubject(s){state.subj.clear();state.subj.add(s);$$("#fSubject .pill").forEach(p=>p.classList.toggle("on",p.dataset.v===s))}
 
@@ -915,21 +1095,21 @@ function renderTutors(){
   let list=TUTORS.map((t,i)=>({...t,i})).filter(t=>
     (!state.subj.size||t.subjects.some(s=>state.subj.has(s)))&&
     (!state.grade.size||t.grades.some(g=>state.grade.has(g)))&&
-    (!state.loc.size||t.cities.some(c=>state.loc.has(c)))&&
+    (!state.day.size||(t.avail&&t.avail.days.some(d=>state.day.has(d))))&&
     (state.type==="any"||t.mode==="both"||t.mode===state.type)&&
     t.rate<=state.rate&&
-    (!q||[t.name,t.note,t.bio,...t.tags,...t.subjects,...t.cities,...t.grades].join(" ").toLowerCase().includes(q)));
+    (!q||[t.name,t.note,t.bio,...t.tags,...t.subjects,...t.grades,...(t.avail?t.avail.days:[])].join(" ").toLowerCase().includes(q)));
   const by={exp:(a,b)=>b.exp-a.exp,low:(a,b)=>a.rate-b.rate,high:(a,b)=>b.rate-a.rate,name:(a,b)=>a.name.localeCompare(b.name)};
   list.sort(by[state.sort]);
   $("#resCount").textContent=`${list.length} Available Tutor${list.length===1?"":"s"} Found${q?` for “${state.q}”`:""}`;
   $("#tgrid").innerHTML=list.map(t=>{const c=PALETTE[t.i%PALETTE.length];return`
     <article class="tcard">
-      <div class="tphoto" style="background:linear-gradient(135deg,${c}22,${c}55)"><div class="avatar" style="color:${c}">${initials(t)}</div></div>
+      <div class="tphoto" style="background:linear-gradient(135deg,${c}22,${c}55)"><div class="avatar" style="color:${c}">${esc(initials(t))}</div></div>
       <div class="tbody">
-        <h4>${t.title?t.title+" ":""}${esc(t.name)}</h4>
+        <h4>${t.title?esc(t.title)+" ":""}${esc(t.name)}</h4>
         <span class="verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="#1ba6a8"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></svg>Verified Tutor</span>
         <div class="tags">${t.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-        <div class="facts"><span>💼 ${t.exp}+ Years Experience</span><span>🎖️ ${esc(t.note)}</span><span>📍 ${t.cities.join(", ")}</span></div>
+        <div class="facts"><span>💼 ${t.exp}+ Years Experience</span><span>🎓 ${esc(t.note)}</span>${t.avail?`<span>🕒 ${esc(availText(t.avail))}</span>`:""}</div>
         <div class="price-row"><b>${money(t.rate)}<small>/hr</small></b><span class="mode-badge">${modeText(t.mode)}</span></div>
       </div>
       <div class="tactions"><button class="btn btn-teal" data-trial="${t.i}">Book Trial</button><button class="btn btn-outline" data-profile="${t.i}">View Profile</button></div>
@@ -946,13 +1126,13 @@ document.addEventListener("click",e=>{
 function openProfile(i){
   const t=TUTORS[i],c=PALETTE[i%PALETTE.length];
   $("#profileBody").innerHTML=`
-    <div class="dl-top"><div class="avatar" style="background:${c}22;color:${c}">${initials(t)}</div>
-      <div><h3>${t.title?t.title+" ":""}${esc(t.name)}</h3><span class="verified">✔ Verified Tutor · ${modeText(t.mode)}</span></div>
+    <div class="dl-top"><div class="avatar" style="background:${c}22;color:${c}">${esc(initials(t))}</div>
+      <div><h3>${t.title?esc(t.title)+" ":""}${esc(t.name)}</h3><span class="verified">✔ Verified Tutor · ${modeText(t.mode)}</span></div>
       <button class="x" onclick="profile.close()" aria-label="Close">✕</button></div>
     <p>${esc(t.bio)}</p>
     <div class="tags">${t.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-    <div class="facts"><span>💼 ${t.exp}+ years experience</span><span>🎓 Levels: ${t.grades.join(", ")}</span><span>📍 ${t.cities.join(", ")}</span><span>💰 ${money(t.rate)}/hr</span></div>
-    <div class="btns"><button class="btn btn-teal" data-trial="${i}">Book Free Trial</button><a class="btn btn-outline" target="_blank" rel="noopener" href="${wa(`Hi, I'd like to ask about tutor ${t.name}.`)}">Ask on WhatsApp</a></div>`;
+    <div class="facts"><span>💼 ${t.exp}+ years experience</span><span>🎓 ${esc(t.note)}</span><span>📚 Levels: ${esc(t.grades.join(", "))}</span>${t.avail?`<span>🕒 Available: ${esc(availText(t.avail))}</span>`:""}<span>💰 ${money(t.rate)}/hr</span></div>
+    <div class="btns"><button class="btn btn-teal" data-trial="${i}">Book Free Trial</button><a class="btn btn-outline" target="_blank" rel="noopener" href="${esc(wa(`Hi, I'd like to ask about tutor ${t.name}.`))}">Ask on WhatsApp</a></div>`;
   $("#profile").showModal();
 }
 function bookTutor(t){
@@ -981,9 +1161,10 @@ function needSubjects(el){const ok=getSubjects(el).length>0;$("#"+el.id+"E").cla
 buildMulti($("#pSubj"),$("#pSubjE")); buildMulti($("#bSubj"),$("#bSubjE"));
 $("#planForm").onsubmit=e=>{e.preventDefault();
   if(!needSubjects($("#pSubj")))return;
+  const consentAt=new Date().toLocaleString("en-GB");
   const sched=scheduleText();
-  notify("Custom Study Plan",{"Grade":$("#pGrade").value,"Subjects":getSubjects($("#pSubj")).join(", "),"Schedule":sched.schedule,"Timing":sched.timing,"30 Days Class":sched.days30,...(sched.quote&&sched.quote.hours>0?{"Package":sched.quote.name,"Tuition amount":money(sched.quote.tuition),"LMS fee (one time)":money(LMS_FEE),"Estimated total":money(sched.quote.total)}:{}),"WhatsApp":$("#pPhone").value});
-  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${sched.schedule}${sched.timing!=="-"?"\nTiming: "+sched.timing:""}${sched.days30==="Yes"?"\n30 Days Class: Yes":""}${sched.quote&&sched.quote.hours>0?`\nPackage: ${sched.quote.name}\nTuition: ${money(sched.quote.tuition)}\nLMS fee (one time): ${money(LMS_FEE)}\nEstimated total: ${money(sched.quote.total)}`:""}\nWhatsApp: ${$("#pPhone").value}`)};
+  notify("Custom Study Plan",{"Grade":$("#pGrade").value,"Subjects":getSubjects($("#pSubj")).join(", "),"Schedule":sched.schedule,"Timing":sched.timing,"30 Days Class":sched.days30,...(sched.quote&&sched.quote.hours>0?{"Package":sched.quote.name,"Tuition amount":money(sched.quote.tuition),"LMS fee (one time)":money(LMS_FEE),"Estimated total":money(sched.quote.total)}:{}),"WhatsApp":$("#pPhone").value,"Student Safety Policy":"Agreed on "+consentAt});
+  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${sched.schedule}${sched.timing!=="-"?"\nTiming: "+sched.timing:""}${sched.days30==="Yes"?"\n30 Days Class: Yes":""}${sched.quote&&sched.quote.hours>0?`\nPackage: ${sched.quote.name}\nTuition: ${money(sched.quote.tuition)}\nLMS fee (one time): ${money(LMS_FEE)}\nEstimated total: ${money(sched.quote.total)}`:""}\nWhatsApp: ${$("#pPhone").value}\nStudent Safety Policy: Agreed`)};
 
 /* Flexible schedule: show timing + 30 Days Class option */
 const fmtTime=v=>{if(!v)return"";const[H,M]=v.split(":").map(Number);return`${(H%12)||12}:${String(M).padStart(2,"0")} ${H<12?"AM":"PM"}`};
@@ -1049,7 +1230,7 @@ $("#bTime").min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,
 $("#bookForm").onsubmit=e=>{e.preventDefault();
   if(!needSubjects($("#bSubj")))return;
   const when=new Date($("#bTime").value).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"});
-  notify("Free Demo Class Booking",{"Selected":$("#bPlan").value||"-","Grade":$("#bGrade").value,"Subjects":getSubjects($("#bSubj")).join(", "),"Preferred time":when,"Name":$("#bName").value,"Phone":$("#bPhone").value,"Email":$("#bEmail").value||"-"});
+  notify("Free Demo Class Booking",{"Selected":$("#bPlan").value||"-","Grade":$("#bGrade").value,"Subjects":getSubjects($("#bSubj")).join(", "),"Preferred time":when,"Name":$("#bName").value,"Phone":$("#bPhone").value,"Email":$("#bEmail").value||"-","Student Safety Policy":"Agreed on "+new Date().toLocaleString("en-GB")});
   sendWA(`Free Demo Class booking - Gulf Home Tutor\n${$("#bPlan").value?$("#bPlan").value+"\n":""}Grade: ${$("#bGrade").value}\nSubjects: ${getSubjects($("#bSubj")).join(", ")}\nPreferred time: ${when}\nName: ${$("#bName").value}\nPhone: ${$("#bPhone").value}${$("#bEmail").value?"\nEmail: "+$("#bEmail").value:""}`)};
 
 /* --- contact bits --- */
@@ -1057,6 +1238,103 @@ $$(".js-wa").forEach(a=>{a.href=wa("Assalam o Alaikum! I'd like to find a tutor.
 $$(".js-phone").forEach(s=>s.textContent=SITE.phoneLabel);
 $$(".js-mail").forEach(a=>{a.href="mailto:"+SITE.email;a.textContent=SITE.email});
 $("#yr").textContent=new Date().getFullYear();
+
+
+/* ---------- Student Safety Policy (shown in both booking forms and on How It Works) ---------- */
+const POLICY=[
+  "All classes are online on our LMS. No teacher visits your home or meets the student in person.",
+  "All lectures are recorded and monitored 24/7 for the student's safety.",
+  "Teachers will never share their personal details (phone, WhatsApp, email, social media or address) in a live class, and will never ask for yours.",
+  "Please do not share personal details with the teacher either. Contact us for anything you need.",
+  "If a teacher is involved in any kind of harassment, report it to us. Strict action is taken against the teacher, including immediate termination and legal action."
+];
+$$("[data-policy]").forEach(ul=>ul.innerHTML=POLICY.map(x=>`<li>${x}</li>`).join(""));
+
+/* ---------- Teacher portal ---------- */
+const API=SITE.api;
+function apiPost(action,fd){
+  return fetch(`${API}?action=${action}`,{method:"POST",body:fd,headers:{"X-Requested-With":"fetch"},credentials:"same-origin"})
+    .then(async r=>{let j={};try{j=await r.json()}catch(_){}
+      if(!r.ok||!j.ok)throw new Error(j.error||(r.status===413?"Your files are too large. Each file must be under 5 MB.":"Something went wrong. Please try again."));return j});
+}
+function apiGet(action){return fetch(`${API}?action=${action}`,{credentials:"same-origin",headers:{"X-Requested-With":"fetch"}}).then(r=>r.json())}
+function showMsg(el,text,ok){el.hidden=false;el.className="form-msg "+(ok?"ok":"err");el.textContent=text}
+function chips(el,items,name){el.innerHTML=items.map(s=>`<label class="chk"><input type="checkbox" name="${name}" value="${esc(s)}"><span>${s}</span></label>`).join("")}
+function needOne(el){const ok=!!el.querySelector("input:checked");const e=$("#"+el.id+"E");if(e)e.classList.toggle("on",!ok);if(!ok)el.querySelector("input").focus();return ok}
+const tzOpts=Object.entries(TZ_LABELS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+chips($("#tSubj"),SUBJECTS.map(s=>s.key),"subjects[]");
+chips($("#tGrade"),GRADES,"grades[]");
+chips($("#tDays"),DAYS,"days[]");
+chips($("#aDays"),DAYS,"days[]");
+$("#tTz").innerHTML='<option value="">Select…</option>'+tzOpts;
+$("#aTz").innerHTML=tzOpts;
+["#tSubj","#tGrade","#tDays"].forEach(s=>$(s).addEventListener("change",()=>{const e=$(s+"E");if(e&&$(s).querySelector("input:checked"))e.classList.remove("on")}));
+$("#tTo").addEventListener("input",()=>$("#tTo").setCustomValidity($("#tFrom").value&&$("#tTo").value&&$("#tTo").value<=$("#tFrom").value?"End time must be after start time":""));
+$("#aTo").addEventListener("input",()=>$("#aTo").setCustomValidity($("#aFrom").value&&$("#aTo").value&&$("#aTo").value<=$("#aFrom").value?"End time must be after start time":""));
+$$("#tReg input[type=file]").forEach(f=>f.addEventListener("change",()=>{const x=f.files[0];f.setCustomValidity(x&&x.size>5*1024*1024?"This file is larger than 5 MB.":"")}));
+
+function portalView(v){
+  $("#tReg").hidden=v!=="register";$("#tLogin").hidden=v!=="login";$("#tDash").hidden=v!=="dash";
+  $(".ptabs").hidden=v==="dash";
+  $$("[data-ptab]").forEach(b=>b.classList.toggle("on",b.dataset.ptab===v));
+}
+$$("[data-ptab]").forEach(b=>b.onclick=()=>portalView(b.dataset.ptab));
+const NOT_LIVE="Teacher registration works on the live website (gulfhometutor.com), not in this preview.";
+
+$("#tReg").onsubmit=e=>{e.preventDefault();
+  if(!needOne($("#tSubj"))||!needOne($("#tGrade"))||!needOne($("#tDays")))return;
+  if(!API){showMsg($("#tRegMsg"),NOT_LIVE,false);return}
+  const btn=$("#tRegBtn");btn.disabled=true;btn.textContent="Uploading…";
+  apiPost("register",new FormData($("#tReg")))
+    .then(()=>{$("#tReg").reset();toast("Registration submitted. We will review it soon.");loadMe()})
+    .catch(err=>showMsg($("#tRegMsg"),err.message,false))
+    .finally(()=>{btn.disabled=false;btn.textContent="Submit for approval"});
+};
+$("#tLogin").onsubmit=e=>{e.preventDefault();
+  if(!API){showMsg($("#tLoginMsg"),NOT_LIVE,false);return}
+  const btn=$("#tLoginBtn");btn.disabled=true;
+  apiPost("login",new FormData($("#tLogin"))).then(()=>{$("#tLogin").reset();$("#tLoginMsg").hidden=true;loadMe()})
+    .catch(err=>showMsg($("#tLoginMsg"),err.message,false)).finally(()=>btn.disabled=false);
+};
+$("#tLogout").onclick=()=>apiPost("logout",new FormData()).catch(()=>{}).finally(()=>portalView("login"));
+$("#tAvail").onsubmit=e=>{e.preventDefault();
+  if(!needOne($("#aDays")))return;
+  apiPost("availability",new FormData($("#tAvail"))).then(()=>{showMsg($("#tAvailMsg"),"Availability saved.",true);loadMe(true);loadTeachers()})
+    .catch(err=>showMsg($("#tAvailMsg"),err.message,false));
+};
+const STATUS_TEXT={pending:["Under review","st-pending","Thank you for registering. Our admin team is checking your details and documents. Your profile will appear on Find Tutors once approved."],
+  approved:["Approved","st-approved","Your profile is live on the Find Tutors page."],
+  rejected:["Not approved","st-rejected","Your registration was not approved."]};
+function loadMe(keepMsg){
+  if(!API)return;
+  apiGet("me").then(j=>{
+    if(!j||!j.loggedIn){if(!$("#tDash").hidden)portalView("login");return}
+    const t=j.teacher,s=STATUS_TEXT[t.status]||STATUS_TEXT.pending,a=t.availability;
+    $("#dName").textContent=t.name;
+    $("#dStatus").className="status "+s[1];$("#dStatus").textContent=s[0];
+    const pub=t.public;
+    $("#dInfo").innerHTML=`<p>${s[2]}${t.status==="rejected"&&t.note?" Reason: "+esc(t.note):""}</p>
+      <p style="margin-top:8px"><b>On the website you appear as:</b> ${esc(pub.title?pub.title+" ":"")}${esc(pub.name)} · ${esc(pub.subjects.join(", "))} · ${esc(availText(pub))}</p>`;
+    $$("#aDays input").forEach(i=>i.checked=a.days.includes(i.value));
+    $("#aFrom").value=a.from;$("#aTo").value=a.to;$("#aTz").value=a.tz;
+    if(!keepMsg)$("#tAvailMsg").hidden=true;
+    portalView("dash");
+  }).catch(()=>{});
+}
+
+/* ---------- Approved teachers from the server replace the sample profiles ---------- */
+function loadTeachers(){
+  if(!API)return;
+  apiGet("public_teachers").then(j=>{
+    if(!j||!j.ok||!Array.isArray(j.teachers)||!j.teachers.length)return;
+    TUTORS=j.teachers.map(t=>({name:t.name,title:t.title,subjects:t.subjects,tags:t.subjects,grades:t.grades,exp:t.exp,rate:t.rate,
+      mode:"online",note:t.degree||"Verified tutor",bio:t.bio||"",avail:{days:t.days,from:t.from,to:t.to,tz:t.tz},real:true}));
+    renderTutors();
+  }).catch(()=>{});
+}
+loadTeachers();
+window.addEventListener("hashchange",()=>{if(location.hash==="#teach")loadMe()});
+if(location.hash==="#teach")loadMe();
 
 rateLbl();renderTutors();route();
 </script>

@@ -1,33 +1,56 @@
 #!/usr/bin/env bash
-# Gulf Home Tutor - deploy to an Ubuntu server running Nginx.
-# Run on the server as root:
-#   curl -fsSL https://raw.githubusercontent.com/farhatalishah19-source/farhatalishah19.github.io/ccr-13ecad1b-kp0ooj/gulf-home-tutor/deploy.sh | bash
+# Gulf Home Tutor - deploy to an Ubuntu server running Nginx + PHP-FPM.
+# Run on the server as root (this form lets the script ask for passwords):
+#   bash <(curl -fsSL https://raw.githubusercontent.com/farhatalishah19-source/farhatalishah19.github.io/ccr-13ecad1b-kp0ooj/gulf-home-tutor/deploy.sh)
+#
 # What it does:
 #   1. Backs up /var/www/gulfhometutor.com once (to gulfhometutor.com.bak-original)
-#   2. Downloads index.html and send.php from GitHub into that folder
-#   3. Makes sure PHP-FPM exists (send.php emails the forms)
-#   4. Adds an Nginx site for gulfhometutor.com if there is none, and lets Nginx run send.php
-#   5. Reloads Nginx and tests the site locally
+#   2. Downloads the site files from GitHub
+#   3. Creates private folders outside the website for teacher data and documents
+#   4. Makes sure PHP-FPM exists and allows 5 MB document uploads
+#   5. Sets up Nginx: only send.php, api.php and admin.php run as PHP; /_lib/ and all other .php are blocked
+#   6. Asks for an admin password (first run only) and, optionally, the email settings
+#   7. Reloads and tests
 
 D=/var/www/gulfhometutor.com
 B=https://raw.githubusercontent.com/farhatalishah19-source/farhatalishah19.github.io/ccr-13ecad1b-kp0ooj/gulf-home-tutor
+FILES="index.html send.php api.php admin.php _lib/common.php _lib/mail.php"
+DATA=/var/lib/gulfhometutor
+CONF_DIR=/etc/gulfhometutor
 
 echo "== 1. Backup =="
 mkdir -p "$D"
 if [ -e "${D}.bak-original" ]; then echo "Backup already exists: ${D}.bak-original"; else cp -a "$D" "${D}.bak-original" && echo "Backup saved: ${D}.bak-original"; fi
 
 echo "== 2. Download site =="
-curl -fsSL -o "$D/index.html" "$B/index.html" && curl -fsSL -o "$D/send.php" "$B/send.php" || { echo "Download FAILED"; exit 1; }
-chown www-data:www-data "$D/index.html" "$D/send.php"
+mkdir -p "$D/_lib"
+for f in $FILES; do
+  curl -fsSL -o "$D/$f.new" "$B/$f" && mv "$D/$f.new" "$D/$f" || { echo "Download FAILED: $f"; rm -f "$D/$f.new"; exit 1; }
+done
+# Old site files that the new site does not use (they are kept in the backup folder)
+rm -f "$D/contact.php" "$D/settings.js" "$D/site.js" "$D/style.css"
+chown -R www-data:www-data "$D"
 ls -la "$D"
 
-echo "== 3. PHP =="
+echo "== 3. Private data folders =="
+mkdir -p "$DATA/teachers" "$DATA/uploads" "$DATA/ratelimit" "$CONF_DIR"
+chown -R www-data:www-data "$DATA"; chmod -R u+rwX,g-w,o-rwx "$DATA"
+chown root:www-data "$CONF_DIR"; chmod 750 "$CONF_DIR"
+echo "Teacher data: $DATA (not reachable from the web)"
+
+echo "== 4. PHP =="
 command -v php >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y php-cli
 ls /run/php/php*-fpm.sock >/dev/null 2>&1 || DEBIAN_FRONTEND=noninteractive apt-get install -y php-fpm
 SOCK=$(ls /run/php/php*-fpm.sock 2>/dev/null | head -1)
 echo "PHP-FPM socket: ${SOCK:-NOT FOUND}"
+PHPV=$(echo "$SOCK" | grep -o 'php[0-9.]*' | head -1 | sed 's/php//')
+if [ -n "$PHPV" ] && [ -d "/etc/php/$PHPV/fpm/conf.d" ]; then
+  printf 'upload_max_filesize = 6M\npost_max_size = 20M\nmax_file_uploads = 10\n' > "/etc/php/$PHPV/fpm/conf.d/99-gulfhometutor.ini"
+  systemctl reload "php$PHPV-fpm" 2>/dev/null || systemctl restart "php$PHPV-fpm"
+  echo "PHP $PHPV upload limit set to 6 MB per file"
+fi
 
-echo "== 4. Nginx =="
+echo "== 5. Nginx =="
 CONF=$(grep -RIl "server_name.*gulfhometutor.com" /etc/nginx/sites-enabled/ 2>/dev/null | head -1)
 if [ -z "$CONF" ]; then
   CONF=/etc/nginx/sites-available/gulfhometutor.com
@@ -46,19 +69,71 @@ EOF
 fi
 CONF=$(readlink -f "$CONF")
 echo "Nginx site file: $CONF"
-if [ -n "$SOCK" ] && ! grep -q "send.php" "$CONF"; then
-  cp -a "$CONF" "${CONF}.bak-before-php"
-  sed -i "s|location / {|location = /send.php { include snippets/fastcgi-php.conf; fastcgi_pass unix:$SOCK; }\n    location / {|" "$CONF"
-  echo "Added send.php (PHP) to Nginx site"
+if [ -n "$SOCK" ] && ! grep -q "GHT-PHP" "$CONF"; then
+  cp -a "$CONF" "${CONF}.bak-before-teachers"
+  NGXPHP=$(mktemp)
+  cat > "$NGXPHP" <<'PHP'
+<?php
+[$_, $f, $sock] = $argv;
+$s = file_get_contents($f);
+$blk = 'location ~ ^/(send|api|admin)\.php$ { include snippets/fastcgi-php.conf; fastcgi_pass unix:' . $sock . '; client_max_body_size 20m; } # GHT-PHP'
+     . "\n    " . 'location ^~ /_lib/ { deny all; } # GHT-LIB'
+     . "\n    " . 'location ~ \.php$ { deny all; } # GHT-DENY';
+$n = 0;
+$out = preg_replace_callback('~location = /send\.php \{[^}]*\}~', fn() => $blk, $s, -1, $n);
+if ($n === 0) $out = str_replace('location / {', $blk . "\n    location / {", $s, $n);
+if ($n === 0) { fwrite(STDERR, "Could not find where to add the PHP rules\n"); exit(1); }
+file_put_contents($f, $out);
+echo "Nginx: PHP enabled for send.php, api.php, admin.php; /_lib/ and other .php blocked ($n place(s))\n";
+PHP
+  php "$NGXPHP" "$CONF" "$SOCK"
+  rm -f "$NGXPHP"
 fi
 
-echo "== 5. Reload & test =="
+echo "== 6. Settings =="
+if [ ! -s "$CONF_DIR/admin.php" ]; then
+  if [ -t 0 ]; then
+    echo "Create the admin login for https://gulfhometutor.com/admin.php"
+    read -r -p "  Admin username [admin]: " AU; AU=${AU:-admin}
+    while :; do
+      read -r -s -p "  Admin password (at least 10 characters): " AP; echo
+      [ ${#AP} -ge 10 ] && break; echo "  Too short, try again."
+    done
+    AU="$AU" AP="$AP" php -r 'file_put_contents("/etc/gulfhometutor/admin.php","<?php return ".var_export(["user"=>getenv("AU"),"hash"=>password_hash(getenv("AP"),PASSWORD_DEFAULT)],true).";\n");'
+    unset AP
+    chown root:www-data "$CONF_DIR/admin.php"; chmod 640 "$CONF_DIR/admin.php"
+    echo "  Admin login saved."
+  else
+    echo "Admin login NOT set. Run this script again with: bash <(curl -fsSL $B/deploy.sh)"
+  fi
+else
+  echo "Admin login already set."
+fi
+if [ ! -s "$CONF_DIR/mail.php" ] && [ -t 0 ]; then
+  echo "Email notifications (optional, press Enter to skip)"
+  read -r -p "  Sender Gmail address: " SU
+  if [ -n "$SU" ]; then
+    read -r -s -p "  Its Gmail App Password: " GP; echo
+    read -r -p "  Send notifications to [zenbeg4@gmail.com]: " TO; TO=${TO:-zenbeg4@gmail.com}
+    read -r -s -p "  Hidden copy (BCC) address, not shown (Enter for none): " BC; echo
+    SU="$SU" GP="$GP" TO="$TO" BC="$BC" php -r '$c=["smtp_host"=>"ssl://smtp.gmail.com","smtp_port"=>465,"smtp_user"=>trim(getenv("SU")),"smtp_pass"=>str_replace(" ","",getenv("GP")),"to"=>trim(getenv("TO")),"bcc"=>trim(getenv("BC"))]; file_put_contents("/etc/gulfhometutor/mail.php","<?php return ".var_export($c,true).";\n");'
+    unset GP BC
+    chown root:www-data "$CONF_DIR/mail.php"; chmod 640 "$CONF_DIR/mail.php"
+    echo "  Email settings saved."
+  fi
+fi
+
+echo "== 7. Reload & test =="
 if nginx -t; then
   systemctl reload nginx
-  echo "local test (site):     $(curl -s -o /dev/null -w '%{http_code}' -H 'Host: gulfhometutor.com' http://127.0.0.1/)"
-  echo "local test (send.php): $(curl -s -o /dev/null -w '%{http_code}' -H 'Host: gulfhometutor.com' http://127.0.0.1/send.php)  (405 = working, POST only)"
+  t() { curl -sk -o /dev/null -w '%{http_code}' --resolve gulfhometutor.com:443:127.0.0.1 "https://gulfhometutor.com$1"; }
+  echo "site            $(t /)            (200 = ok)"
+  echo "api.php         $(t '/api.php?action=public_teachers')     (200 = ok)"
+  echo "admin.php       $(t /admin.php)            (200 = ok)"
+  echo "send.php        $(t /send.php)            (405 = ok, POST only)"
+  echo "_lib blocked    $(t /_lib/common.php)            (403 = ok)"
 else
-  echo "Nginx config test FAILED - nothing was reloaded. Restoring the previous config."
-  [ -e "${CONF}.bak-before-php" ] && cp -a "${CONF}.bak-before-php" "$CONF"
+  echo "Nginx config test FAILED - restoring the previous config, nothing was reloaded."
+  [ -e "${CONF}.bak-before-teachers" ] && cp -a "${CONF}.bak-before-teachers" "$CONF"
 fi
 echo "== Done =="

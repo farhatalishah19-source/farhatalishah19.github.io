@@ -197,7 +197,7 @@ function ght_mail_config(): ?array
 /* ---------- student storage (private: never shown on the website) ---------- */
 
 const GHT_STUDENT_GRADES = ['KG / Early Years', 'Grade 1-5', 'Grade 6-8', 'Grade 9-10 / GCSE / IGCSE / O Level', 'Grade 11-12 / A Level / IB DP', 'College / University', 'Adult learner'];
-const GHT_CURRICULA = ['British (GCSE / IGCSE / A Level)', 'American (AP / SAT)', 'IB', 'CBSE / ICSE', 'Pakistani Boards (FBISE)', 'UAE / Saudi Ministry (MOE)', 'Quran / Islamic', 'Other'];
+const GHT_CURRICULA = ['UAE Ministry (MOE)', 'Saudi Ministry (MOE)', 'Qatar Ministry (MOEHE)', 'Kuwait Ministry (MOE)', 'Oman Ministry (MOE)', 'Bahrain Ministry (MOE)', 'British (IGCSE, O Level & A Level)', 'American (Common Core, AP & SAT)', 'IB (PYP, MYP & DP)', 'Indian (CBSE / ICSE)', 'Pakistani (FBISE: Matric & FSc)', 'Quran & Islamic Studies', 'Other'];
 const GHT_COUNTRIES = ['UAE', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'Pakistan', 'Other'];
 
 function student_file(string $id): string

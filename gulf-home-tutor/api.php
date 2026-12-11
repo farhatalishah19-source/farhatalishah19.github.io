@@ -210,7 +210,13 @@ switch ($action) {
         $curr    = in_array($p['curriculum'] ?? '', GHT_CURRICULA, true) ? $p['curriculum'] : '';
         $country = in_array($p['country'] ?? '', GHT_COUNTRIES, true) ? $p['country'] : '';
         $city    = ght_clean($p['city'] ?? '', 60);
-        $subjects = ght_pick_list($p['subjects'] ?? [], GHT_SUBJECTS);
+        // subjects come from the chosen curriculum's list (see SYLLABUS in index.html); keep plain text only
+        $subjects = [];
+        foreach ((array)($p['subjects'] ?? []) as $sub) {
+            $sub = ght_clean($sub, 80);
+            if ($sub !== '' && preg_match('/^[\p{L}\p{N} &(),:\/.+\-]+$/u', $sub) && count($subjects) < 40) $subjects[] = $sub;
+        }
+        $subjects = array_values(array_unique($subjects));
         $notes   = ght_clean($p['notes'] ?? '', 500);
 
         if (mb_strlen($student) < 2) $errors[] = 'Student name';
@@ -219,6 +225,7 @@ switch ($action) {
         if (strlen($pass) < 8) $errors[] = 'Password (at least 8 characters)';
         if ($grade === '') $errors[] = 'Grade';
         if ($country === '') $errors[] = 'Country';
+        if ($curr === '') $errors[] = 'Curriculum';
         if (!$subjects) $errors[] = 'At least one subject';
         if (($p['consent'] ?? '') !== 'yes') $errors[] = 'Agreement to the Student Safety Policy';
         if ($errors) out(422, ['ok' => false, 'error' => 'Please check: ' . implode(', ', $errors) . '.']);

@@ -55,3 +55,9 @@ LMS login: https://lms.learnexa.tech/login/index.php
 - [Online LMS](https://gulfhometutor.com/#lms): LMS features and one-time subscription
 - [How It Works](https://gulfhometutor.com/#how): steps, Student Safety Policy and FAQ
 - [Pricing](https://gulfhometutor.com/#pricing): plans and free demo class booking
+
+## Syllabus by country
+
+- UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain: each country's Ministry of Education curriculum (Arabic, Islamic Education, Quran, English, Mathematics, Sciences, Social Studies and local subjects; EmSAT in the UAE, Qudurat and Tahsili in Saudi Arabia), plus British (IGCSE, O Level, A Level), American (Common Core, AP, SAT), IB (PYP, MYP, DP), Indian (CBSE / ICSE) and Pakistani (FBISE) curricula.
+- Pakistan: FBISE (Matric, FSc, MDCAT / ECAT), British O and A Level, Quran and Islamic Studies.
+- The site is available in English and Arabic.

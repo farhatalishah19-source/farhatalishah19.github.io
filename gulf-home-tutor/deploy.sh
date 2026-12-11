@@ -73,32 +73,9 @@ EOF
 fi
 CONF=$(readlink -f "$CONF")
 echo "Nginx site file: $CONF"
-if [ -n "$SOCK" ] && ! grep -q "GHT-PHP" "$CONF"; then
-  cp -a "$CONF" "${CONF}.bak-before-teachers"
-  NGXPHP=$(mktemp)
-  cat > "$NGXPHP" <<'PHP'
-<?php
-[$_, $f, $sock] = $argv;
-$s = file_get_contents($f);
-$blk = 'location ~ ^/(send|api|admin|invoice)\.php$ { include snippets/fastcgi-php.conf; fastcgi_pass unix:' . $sock . '; client_max_body_size 20m; } # GHT-PHP'
-     . "\n    " . 'location ^~ /_lib/ { deny all; } # GHT-LIB'
-     . "\n    " . 'location ~ \.php$ { deny all; } # GHT-DENY';
-$n = 0;
-$out = preg_replace_callback('~location = /send\.php \{[^}]*\}~', fn() => $blk, $s, -1, $n);
-if ($n === 0) $out = str_replace('location / {', $blk . "\n    location / {", $s, $n);
-if ($n === 0) { fwrite(STDERR, "Could not find where to add the PHP rules\n"); exit(1); }
-file_put_contents($f, $out);
-echo "Nginx: PHP enabled for send.php, api.php, admin.php; /_lib/ and other .php blocked ($n place(s))\n";
-PHP
-  php "$NGXPHP" "$CONF" "$SOCK"
-  rm -f "$NGXPHP"
-fi
-# Older installs: also allow invoice.php
-if grep -q "GHT-PHP" "$CONF" && ! grep -q "admin|invoice" "$CONF"; then
-  cp -a "$CONF" "${CONF}.bak-before-invoice"
-  php -r '$f=$argv[1];file_put_contents($f,str_replace("(send|api|admin)\\.php","(send|api|admin|invoice)\\.php",file_get_contents($f)));' "$CONF"
-  grep -q "admin|invoice" "$CONF" && echo "Nginx: invoice.php enabled"
-fi
+# PHP rules for every gulfhometutor.com server block (other sites are not touched)
+NGX_BAK=$(mktemp -d); cp -a /etc/nginx/sites-available /etc/nginx/sites-enabled "$NGX_BAK"/ 2>/dev/null
+[ -n "$SOCK" ] && php "$D/_lib/nginx_fix.php" "$SOCK"
 
 echo "== 5b. Backups + class reminders =="
 mkdir -p /var/backups/gulfhometutor && chmod 700 /var/backups/gulfhometutor
@@ -187,6 +164,7 @@ if nginx -t; then
   echo "llms.txt        $(t /llms.txt)            (200 = ok)"
 else
   echo "Nginx config test FAILED - restoring the previous config, nothing was reloaded."
-  [ -e "${CONF}.bak-before-teachers" ] && cp -a "${CONF}.bak-before-teachers" "$CONF"
+  [ -d "$NGX_BAK/sites-available" ] && cp -a "$NGX_BAK"/sites-available/. /etc/nginx/sites-available/
+  [ -d "$NGX_BAK/sites-enabled" ] && cp -a "$NGX_BAK"/sites-enabled/. /etc/nginx/sites-enabled/
 fi
 echo "== Done =="

@@ -466,6 +466,13 @@ nav.menu a{white-space:nowrap}
 .join b{display:block;font-size:20px;color:var(--navy)}
 .join span{color:var(--muted);font-size:15px}
 @media (max-width:760px){.reg-grid,.join{grid-template-columns:1fr}}
+
+/* currency */
+.cur-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cur-bar{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:600}
+.cur-bar select{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;font-size:14px;font-weight:600;color:var(--navy)}
+.cur-dark{color:#b9cadb}
+.cur-note{font-size:13px;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
@@ -633,6 +640,7 @@ nav.menu a{white-space:nowrap}
       <div>
         <div class="res-head">
           <h3 id="resCount"></h3>
+          <label class="cur-bar" style="margin-left:auto;margin-right:12px">Currency <select class="cur-sel" aria-label="Currency"></select></label>
           <label>Sort by:
             <select id="sort">
               <option value="exp">Most Experienced</option>
@@ -763,7 +771,7 @@ nav.menu a{white-space:nowrap}
     <div class="wrap">
       <div class="lms-fee">
         <div><h3>One-time LMS subscription</h3><p>Pay once and use the LMS for life. No monthly or yearly LMS fee.</p></div>
-        <div class="amt">Rs. 5,000<small>One time · Lifetime access</small></div>
+        <div class="amt"><span data-pkr="5000">Rs. 5,000</span><small>One time · Lifetime access</small></div>
       </div>
     </div>
   </section>
@@ -1028,9 +1036,9 @@ nav.menu a{white-space:nowrap}
       <details><summary>Are the classes online or at my home?</summary><p>All our tuition is online on our LMS. No tutor visits your home or meets the student in person. Students in the UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain and anywhere else can join.</p></details>
       <details><summary>Which curricula do your tutors teach?</summary><p>British (GCSE/IGCSE/A-Level), American (AP/SAT), IB (PYP/MYP/DP), CBSE, Pakistani boards, and local ministry syllabi.</p></details>
       <details><summary>Can I request a female tutor?</summary><p>Yes. Female tutors are available for most subjects, including Quran and Tajweed, for online classes on the LMS.</p></details>
-      <details><summary>What is the LMS subscription fee?</summary><p>It is a one-time fee of Rs. 5,000 and it is valid for life. You do not pay for the LMS again.</p></details>
+      <details><summary>What is the LMS subscription fee?</summary><p>It is a one-time fee of <span data-pkr="5000">Rs. 5,000</span> and it is valid for life. You do not pay for the LMS again.</p></details>
       <details><summary>Can I change my tutor or plan?</summary><p>Yes. If a tutor isn't the right fit we'll arrange another at no extra cost. You can upgrade or downgrade your plan each month.</p></details>
-      <details><summary>How do I pay?</summary><p>After you confirm, 100% of the fee for the classes you book is paid in advance. The LMS has a one-time subscription fee of Rs. 5,000, valid for life. We share the payment options when you confirm your tutor.</p></details>
+      <details><summary>How do I pay?</summary><p>After you confirm, 100% of the fee for the classes you book is paid in advance. The LMS has a one-time subscription fee of <span data-pkr="5000">Rs. 5,000</span>, valid for life. We share the payment options when you confirm your tutor.</p></details>
     </div>
   </section>
 </div>
@@ -1049,7 +1057,9 @@ nav.menu a{white-space:nowrap}
   <section class="block" style="padding-top:30px">
     <div class="wrap pricing-layout">
       <div>
-        <h2 class="sec">Pricing Tiers</h2>
+        <div class="cur-head"><h2 class="sec">Pricing Tiers</h2>
+          <label class="cur-bar">Prices in <select class="cur-sel" aria-label="Currency"></select></label></div>
+        <p class="cur-note" data-cur-note></p>
         <div class="plans" id="plans"></div>
         <div class="terms">
           <h3>Important Instructions</h3>
@@ -1057,7 +1067,7 @@ nav.menu a{white-space:nowrap}
             <li><span><b>All classes are online.</b> Every tuition is held online on our LMS. No tutor comes to your home and there are no in-person classes.</span></li>
             <li><span><b>Free demo class.</b> We give you a free demo class first, so you can meet the tutor before you decide.</span></li>
             <li><span><b>100% fee in advance.</b> After you confirm, the full fee for all the classes you book is paid in advance. For example, if you book 12 classes, the fee for 12 classes is paid before they start.</span></li>
-            <li><span><b>One-time LMS subscription: Rs. 5,000.</b> This is paid once and is valid for life. It gives access to online classes, uploaded lectures, assessments, exam preparation and weekly progress reports on our LMS.</span></li>
+            <li><span><b>One-time LMS subscription: <span data-pkr="5000">Rs. 5,000</span>.</b> This is paid once and is valid for life. It gives access to online classes, uploaded lectures, assessments, exam preparation and weekly progress reports on our LMS.</span></li>
           </ol>
         </div>
         <p class="lead" style="margin-top:22px;font-size:14px">Rates are a guide. Final pricing depends on grade level, subject and location. Exam-season crash courses are quoted separately.</p>
@@ -1096,7 +1106,7 @@ nav.menu a{white-space:nowrap}
       <div><a href="#home" class="logo">Gulf Home Tutor</a><p style="margin-top:12px;max-width:320px">Personalized 1-on-1 online tutoring for families across the Gulf region.</p></div>
       <div><h5>Explore</h5><ul><li><a href="#tutors">Find Tutors</a></li><li><a href="#subjects">Subjects</a></li><li><a href="#how">How It Works</a></li><li><a href="#lms">Online LMS</a></li><li><a href="#student">Register as Student</a></li><li><a href="#teach">Register as Tutor</a></li><li><a href="https://lms.learnexa.tech/login/index.php" target="_blank" rel="noopener">LMS Login</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
       <div><h5>Locations</h5><ul><li>Dubai · Abu Dhabi</li><li>Riyadh · Jeddah</li><li>Doha · Kuwait</li><li>Muscat · Manama</li></ul></div>
-      <div><h5>Contact</h5><ul><li><a href="#" class="js-wa">WhatsApp: <span class="js-phone"></span></a></li><li><a class="js-mail" href="#"></a></li><li><a href="#pricing" data-book>Book a Tutor</a></li></ul></div>
+      <div><h5>Contact</h5><p style="margin-bottom:10px"><label class="cur-bar cur-dark">Currency <select class="cur-sel" aria-label="Currency"></select></label></p><ul><li><a href="#" class="js-wa">WhatsApp: <span class="js-phone"></span></a></li><li><a class="js-mail" href="#"></a></li><li><a href="#pricing" data-book>Book a Tutor</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="yr"></span> Gulf Home Tutor. All rights reserved.</span><span>Online Tuition on LMS · Gulf Region</span></div>
   </div>
@@ -1120,7 +1130,21 @@ const SITE = {
   email: "zenbeg4@gmail.com",
   formEndpoint: "send.php",          // server script that emails every form submission
   api: "api.php",                    // teacher registration, login and approved-teacher list
-  currency: "Rs.",
+  /* Prices are set in Pakistani Rupees (PKR) and shown in the visitor's local currency.
+     rate = how many PKR make 1 unit of that currency (approximate, update when rates move).
+     step = rounding (1 = whole numbers, 0.25 = quarters). fixed = exact prices you want, by PKR amount,
+     e.g. AED: fixed {1000:15, 1500:20, 2500:35, 5000:70}. */
+  currencies: {
+    AED: {name:"UAE Dirham",       symbol:"AED", rate:76.2,  step:1,    dec:0, fixed:{}},
+    SAR: {name:"Saudi Riyal",      symbol:"SAR", rate:74.7,  step:1,    dec:0, fixed:{}},
+    QAR: {name:"Qatari Riyal",     symbol:"QAR", rate:76.9,  step:1,    dec:0, fixed:{}},
+    KWD: {name:"Kuwaiti Dinar",    symbol:"KWD", rate:912,   step:0.25, dec:2, fixed:{}},
+    OMR: {name:"Omani Rial",       symbol:"OMR", rate:728,   step:0.25, dec:2, fixed:{}},
+    BHD: {name:"Bahraini Dinar",   symbol:"BHD", rate:745,   step:0.25, dec:2, fixed:{}},
+    PKR: {name:"Pakistani Rupee",  symbol:"Rs.", rate:1,     step:1,    dec:0, fixed:{}},
+    USD: {name:"US Dollar",        symbol:"$",   rate:280,   step:1,    dec:0, fixed:{}}
+  },
+  defaultCurrency: "USD",            // used when the visitor's country is not one of the above
   // Shown in the home strip and under the booking form. Use your real numbers.
   stats: [["Free","Demo Class"],["9","Gulf Cities"],["100% Online","Classes"]]
 };
@@ -1193,7 +1217,23 @@ const PALETTE = ["#1ba6a8","#123a63","#1a7f8e","#3f6fa0","#8a5a9e","#b86b3d","#2
 /* ===================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const wa=t=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t)}`;
-const money=n=>`${SITE.currency} ${n.toLocaleString("en-US")}`;
+/* ---- Currency: detect the visitor's country, convert PKR prices ---- */
+const TZ_CUR={"Asia/Dubai":"AED","Asia/Riyadh":"SAR","Asia/Qatar":"QAR","Asia/Kuwait":"KWD","Asia/Muscat":"OMR","Asia/Bahrain":"BHD","Asia/Karachi":"PKR"};
+const CC_CUR={AE:"AED",SA:"SAR",QA:"QAR",KW:"KWD",OM:"OMR",BH:"BHD",PK:"PKR"};
+const CUR_COUNTRY={AED:"the UAE",SAR:"Saudi Arabia",QAR:"Qatar",KWD:"Kuwait",OMR:"Oman",BHD:"Bahrain",PKR:"Pakistan"};
+function detectCurrency(){
+  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(TZ_CUR[tz])return{code:TZ_CUR[tz],how:"tz"}}catch(_){}
+  for(const l of (navigator.languages||[navigator.language||""])){const m=/[-_]([A-Za-z]{2})$/.exec(l||"");if(m&&CC_CUR[m[1].toUpperCase()])return{code:CC_CUR[m[1].toUpperCase()],how:"lang"}}
+  return{code:SITE.defaultCurrency,how:"default"};
+}
+let CUR=(()=>{let saved=null;try{saved=localStorage.getItem("ght_currency")}catch(_){}
+  if(saved&&SITE.currencies[saved])return{code:saved,how:"chosen"};return detectCurrency()})();
+const cur=()=>SITE.currencies[CUR.code];
+/* PKR amount -> rounded amount in the visitor's currency */
+function conv(pkr){const c=cur();if(c.fixed&&c.fixed[pkr]!=null)return c.fixed[pkr];const v=pkr/c.rate;return Math.max(c.step,Math.round(v/c.step)*c.step)}
+/* amount already in the visitor's currency -> text */
+function fmt(v){const c=cur();return`${c.symbol} ${Number(v).toLocaleString("en-US",{minimumFractionDigits:c.dec,maximumFractionDigits:c.dec})}`}
+const money=pkr=>fmt(conv(pkr));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials=t=>t.name.split(" ").map(w=>w[0]).join("").slice(0,2);
 const modeText=()=>"Online on LMS";
@@ -1337,8 +1377,8 @@ $("#planForm").onsubmit=e=>{e.preventDefault();
   if(!needSubjects($("#pSubj")))return;
   const consentAt=new Date().toLocaleString("en-GB");
   const sched=scheduleText();
-  notify("Custom Study Plan",{"Grade":$("#pGrade").value,"Subjects":getSubjects($("#pSubj")).join(", "),"Schedule":sched.schedule,"Timing":sched.timing,"30 Days Class":sched.days30,...(sched.quote&&sched.quote.hours>0?{"Package":sched.quote.name,"Tuition amount":money(sched.quote.tuition),"LMS fee (one time)":money(LMS_FEE),"Estimated total":money(sched.quote.total)}:{}),"WhatsApp":$("#pPhone").value,"Student Safety Policy":"Agreed on "+consentAt});
-  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${sched.schedule}${sched.timing!=="-"?"\nTiming: "+sched.timing:""}${sched.days30==="Yes"?"\n30 Days Class: Yes":""}${sched.quote&&sched.quote.hours>0?`\nPackage: ${sched.quote.name}\nTuition: ${money(sched.quote.tuition)}\nLMS fee (one time): ${money(LMS_FEE)}\nEstimated total: ${money(sched.quote.total)}`:""}\nWhatsApp: ${$("#pPhone").value}\nStudent Safety Policy: Agreed`)};
+  notify("Custom Study Plan",{"Grade":$("#pGrade").value,"Subjects":getSubjects($("#pSubj")).join(", "),"Schedule":sched.schedule,"Timing":sched.timing,"30 Days Class":sched.days30,...(sched.quote&&sched.quote.hours>0?{"Package":sched.quote.name,"Tuition amount":fmt(sched.quote.tuition),"LMS fee (one time)":fmt(sched.quote.lms),"Estimated total":fmt(sched.quote.total),"Currency":CUR.code}:{}),"WhatsApp":$("#pPhone").value,"Student Safety Policy":"Agreed on "+consentAt});
+  sendWA(`Custom Study Plan request - Gulf Home Tutor\nGrade: ${$("#pGrade").value}\nSubjects: ${getSubjects($("#pSubj")).join(", ")}\nSchedule: ${sched.schedule}${sched.timing!=="-"?"\nTiming: "+sched.timing:""}${sched.days30==="Yes"?"\n30 Days Class: Yes":""}${sched.quote&&sched.quote.hours>0?`\nPackage: ${sched.quote.name}\nTuition: ${fmt(sched.quote.tuition)}\nLMS fee (one time): ${fmt(sched.quote.lms)}\nEstimated total: ${fmt(sched.quote.total)}`:""}\nWhatsApp: ${$("#pPhone").value}\nStudent Safety Policy: Agreed`)};
 
 /* Flexible schedule: show timing + 30 Days Class option */
 const fmtTime=v=>{if(!v)return"";const[H,M]=v.split(":").map(Number);return`${(H%12)||12}:${String(M).padStart(2,"0")} ${H<12?"AM":"PM"}`};
@@ -1350,24 +1390,27 @@ function syncFlex(){
 }
 /* Custom package calculator: hours per class x number of classes x package rate */
 const LMS_FEE=5000;
-$("#pTier").innerHTML=PLANS.map(p=>`<option value="${p.id}"${p.id==="standard"?" selected":""}>${p.name} (${money(p.price)}/hr)</option>`).join("");
+function renderTierOptions(){const v=$("#pTier").value||"standard";$("#pTier").innerHTML=PLANS.map(p=>`<option value="${p.id}"${p.id===v?" selected":""}>${p.name} (${money(p.price)}/hr)</option>`).join("")}
+renderTierOptions();
 function quoteData(){
   const f=$("#pFrom").value,t=$("#pTo").value,plan=PLANS.find(p=>p.id===$("#pTier").value)||PLANS[0];
   const days30=$("#p30").checked;
   const classes=days30?30:Math.max(1,Math.min(60,parseInt($("#pClasses").value,10)||0));
   let hours=0;if(f&&t){const[a,b]=f.split(":").map(Number),[c,d]=t.split(":").map(Number);hours=((c*60+d)-(a*60+b))/60}
-  const tuition=hours>0?Math.round(hours*classes*plan.price):0;
+  const rateL=conv(plan.price),lms=conv(LMS_FEE),d=cur().dec;
+  const r2=v=>Math.round(v*10**d)/10**d;
+  const tuition=hours>0?r2(hours*classes*rateL):0;
   const name=`${plan.name} · ${days30?"30 Days Class":classes+" classes"}${hours>0?` · ${+hours.toFixed(2)} hr per class`:""}`;
-  return{plan,days30,classes,hours,tuition,total:tuition+LMS_FEE,name};
+  return{plan,days30,classes,hours,rateL,lms,tuition,total:r2(tuition+lms),name};
 }
 function calcQuote(){
   $("#pClasses").disabled=$("#p30").checked; if($("#p30").checked)$("#pClasses").value=30;
   const q=quoteData();
   if(!(q.hours>0)){$("#quote").innerHTML=`<h4>Your package</h4><span class="muted">Choose a From and To time to see the amount.</span>`;return}
   $("#quote").innerHTML=`<h4>Your package</h4><div class="pk">${q.name}</div>
-    <dl><dt>${+q.hours.toFixed(2)} hr × ${q.classes} classes × ${money(q.plan.price)}</dt><dd>${money(q.tuition)}</dd>
-    <dt>LMS subscription (one time, lifetime)</dt><dd>${money(LMS_FEE)}</dd>
-    <dt class="tot">Estimated total</dt><dd class="tot">${money(q.total)}</dd></dl>
+    <dl><dt>${+q.hours.toFixed(2)} hr × ${q.classes} classes × ${fmt(q.rateL)}</dt><dd>${fmt(q.tuition)}</dd>
+    <dt>LMS subscription (one time, lifetime)</dt><dd>${fmt(q.lms)}</dd>
+    <dt class="tot">Estimated total</dt><dd class="tot">${fmt(q.total)}</dd></dl>
     <small>Tuition is paid 100% in advance after you confirm. Skip the LMS fee if you already have it.</small>`;
 }
 ["#pFrom","#pTo","#p30","#pTier","#pClasses"].forEach(s=>$(s).addEventListener("input",calcQuote));
@@ -1384,21 +1427,23 @@ function scheduleText(){
 syncFlex();
 
 /* --- Pricing --- */
-$("#plans").innerHTML=PLANS.map(p=>{
+function renderPlans(){$("#plans").innerHTML=PLANS.map(p=>{
   const head=`<h3>${p.name}${p.badge?` <span class="badge">${p.badge}</span>`:""}</h3><div class="ideal">${p.ideal}</div>
-    <div class="price"><small>${SITE.currency}</small> ${p.price.toLocaleString("en-US")}<small>/hr</small></div>`;
+    <div class="price"><small>${cur().symbol}</small> ${conv(p.price).toLocaleString("en-US",{minimumFractionDigits:cur().dec,maximumFractionDigits:cur().dec})}<small>/hr</small></div>`;
   const body=`<h4>Features:</h4><ul>${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>
     <button class="btn ${p.style==="pop"?"btn-navy":"btn-teal"} btn-block" data-plan="${p.id}">Select Plan</button>`;
   return p.style==="dark"?`<div class="plan dark"><div class="top">${head}</div><div class="bottom">${body}</div></div>`
-    :`<div class="plan ${p.style}">${head}<div class="price-sep"></div>${body}</div>`}).join("");
+    :`<div class="plan ${p.style}">${head}<div class="price-sep"></div>${body}</div>`}).join("")}
+renderPlans();
+let chosenPlan=null;
+function setPlanNote(p){$("#bPlan").value=`Plan: ${p.name} (${money(p.price)}/hr)`;
+  $("#planNote").style.display="block";$("#planNote").innerHTML=`Selected plan: <b>${p.name}</b>, ${money(p.price)}/hr`}
 function choosePlan(id){
-  const p=PLANS.find(x=>x.id===id);
-  $("#bPlan").value=`Plan: ${p.name} (${money(p.price)}/hr)`;
-  $("#planNote").style.display="block";$("#planNote").innerHTML=`Selected plan: <b>${p.name}</b>, ${money(p.price)}/hr`;
+  const p=PLANS.find(x=>x.id===id);chosenPlan=id;setPlanNote(p);
   $("#book").scrollIntoView({behavior:"smooth",block:"center"});
   setTimeout(()=>$("#bGrade").focus({preventScroll:true}),400);
 }
-function clearPlan(){$("#bPlan").value="";$("#planNote").style.display="none"}
+function clearPlan(){chosenPlan=null;$("#bPlan").value="";$("#planNote").style.display="none"}
 const now=new Date();now.setMinutes(0,0,0);now.setHours(now.getHours()+2);
 $("#bTime").min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,16);
 $("#bookForm").onsubmit=e=>{e.preventDefault();
@@ -1572,6 +1617,19 @@ loadTeachers();
 window.addEventListener("hashchange",()=>{if(location.hash==="#teach"||location.hash==="#teach-login")loadMe()});
 if(location.hash==="#teach"||location.hash==="#teach-login")loadMe();
 
+/* ---------- Currency selector ---------- */
+function applyCurrency(){
+  $$(".cur-sel").forEach(s=>{s.innerHTML=Object.entries(SITE.currencies).map(([k,c])=>`<option value="${k}"${k===CUR.code?" selected":""}>${k} · ${c.name}</option>`).join("")});
+  $$("[data-pkr]").forEach(el=>el.textContent=money(+el.dataset.pkr));
+  const note=CUR.how==="chosen"?"You chose this currency.":(CUR_COUNTRY[CUR.code]&&CUR.how!=="default"?`Shown in ${CUR.code} because you are visiting from ${CUR_COUNTRY[CUR.code]}. You can change it.`:"Choose your currency to see local prices.");
+  $$("[data-cur-note]").forEach(el=>el.textContent=note+" Converted prices are approximate.");
+  renderPlans();renderTierOptions();rateLbl();renderTutors();calcQuote();
+  if(chosenPlan)setPlanNote(PLANS.find(x=>x.id===chosenPlan));
+  if(typeof window.onCurrencyChange==="function")window.onCurrencyChange();
+}
+document.addEventListener("change",e=>{const s=e.target.closest(".cur-sel");if(!s)return;
+  CUR={code:s.value,how:"chosen"};try{localStorage.setItem("ght_currency",s.value)}catch(_){}applyCurrency()});
+applyCurrency();
 rateLbl();renderTutors();route();
 </script>
 </body>

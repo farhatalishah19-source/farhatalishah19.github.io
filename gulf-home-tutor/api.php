@@ -12,6 +12,7 @@
 declare(strict_types=1);
 require __DIR__ . '/_lib/common.php';
 require __DIR__ . '/_lib/mail.php';
+require __DIR__ . '/_lib/api_more.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -35,8 +36,18 @@ switch ($action) {
 
     case 'public_teachers':
         $list = [];
+        $revs = [];
+        foreach (ent_all('reviews') as $r) if ($r['status'] === 'approved') $revs[$r['tutor_id']][] = $r;
         foreach (teachers_all() as $t) {
-            if (($t['status'] ?? '') === 'approved') $list[] = teacher_public($t);
+            if (($t['status'] ?? '') !== 'approved') continue;
+            $pub = teacher_public($t);
+            $rs = $revs[$t['id']] ?? [];
+            $pub['rating'] = $rs ? round(array_sum(array_column($rs, 'rating')) / count($rs), 1) : 0;
+            $pub['reviews_count'] = count($rs);
+            $pub['reviews'] = array_map(fn($r) => ['name' => $r['reviewer'], 'country' => $r['country'], 'rating' => $r['rating'], 'text' => $r['text'], 'date' => substr($r['created'], 0, 10)], array_slice($rs, 0, 5));
+            $pub['photo'] = !empty($t['media']['photo']);
+            $pub['video'] = (string)($t['media']['video'] ?? '');
+            $list[] = $pub;
         }
         header('Cache-Control: public, max-age=60');
         out(200, ['ok' => true, 'teachers' => $list]);
@@ -173,6 +184,7 @@ switch ($action) {
             'availability' => $t['availability'],
             'public'       => teacher_public($t),
             'note'         => (string)($t['admin_note'] ?? ''),
+            'media'        => ['status' => (string)($t['media']['status'] ?? ''), 'photo' => !empty($t['media']['photo']), 'video' => (string)($t['media']['video'] ?? ''), 'id' => $t['id']],
         ]]);
 
     case 'availability':
@@ -247,6 +259,7 @@ switch ($action) {
             'notes'    => $notes,
             'consent_accepted_at' => gmdate('c'),
             'consent_accepted_ip' => ght_ip(),
+            'ref_code' => ght_referral_code(),
         ];
         student_save($s);
 
@@ -306,5 +319,6 @@ switch ($action) {
         ]]);
 
     default:
+        ght_extra_action($action, $method);
         out(404, ['ok' => false, 'error' => 'Unknown action']);
 }

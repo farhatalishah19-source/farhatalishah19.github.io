@@ -244,3 +244,131 @@ function student_by_email(string $email): ?array
     }
     return null;
 }
+
+/* ---------- generic records: bookings, reviews, invoices, password resets ---------- */
+
+const GHT_SITE_URL = 'https://gulfhometutor.com';
+const GHT_TYPES = ['bookings', 'reviews', 'invoices', 'resets'];
+
+function ent_file(string $type, string $id): string
+{
+    if (!in_array($type, GHT_TYPES, true) || !ght_valid_id($id)) throw new InvalidArgumentException('bad record');
+    return ght_dir($type) . "/$id.json";
+}
+
+function ent_load(string $type, string $id): ?array
+{
+    if (!ght_valid_id($id)) return null;
+    $f = ent_file($type, $id);
+    if (!is_file($f)) return null;
+    $r = json_decode((string)file_get_contents($f), true);
+    return is_array($r) ? $r : null;
+}
+
+function ent_save(string $type, array $r): void
+{
+    $f = ent_file($type, $r['id']);
+    $tmp = $f . '.tmp' . bin2hex(random_bytes(4));
+    file_put_contents($tmp, json_encode($r, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    @chmod($tmp, 0640);
+    rename($tmp, $f);
+}
+
+function ent_delete(string $type, string $id): void
+{
+    if (ght_valid_id($id)) @unlink(ent_file($type, $id));
+}
+
+/** @return array<int,array> newest first */
+function ent_all(string $type): array
+{
+    $out = [];
+    foreach (glob(ght_dir($type) . '/*.json') ?: [] as $f) {
+        $r = json_decode((string)file_get_contents($f), true);
+        if (is_array($r) && isset($r['id'])) $out[] = $r;
+    }
+    usort($out, fn($a, $b) => strcmp((string)($b['created'] ?? ''), (string)($a['created'] ?? '')));
+    return $out;
+}
+
+function ght_new_id(): string { return bin2hex(random_bytes(8)); }
+
+/* ---------- admin-editable settings (payment details, coupons, social links, analytics) ---------- */
+
+function ght_settings(): array
+{
+    $defaults = [
+        'payment' => ['bank_name' => '', 'account_title' => '', 'account_number' => '', 'iban' => '', 'jazzcash' => '', 'easypaisa' => '', 'note' => ''],
+        'coupons' => [],                 // [{code, percent, active, note}]
+        'referral_percent' => 10,        // discount for a new student who uses a friend's referral code
+        'referral_reward' => 'One free class for the student who referred a friend, after the friend\'s first paid month.',
+        'social' => ['facebook' => '', 'instagram' => '', 'linkedin' => '', 'x' => '', 'youtube' => '', 'tiktok' => ''],
+        'ga4' => '', 'meta_pixel' => '',
+        'whatsapp' => '923101057732',
+    ];
+    $f = GHT_DATA . '/settings.json';
+    $s = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
+    if (!is_array($s)) return $defaults;
+    foreach ($defaults as $k => $v) {
+        if (!array_key_exists($k, $s)) $s[$k] = $v;
+        elseif (is_array($v) && is_array($s[$k]) && array_keys($v) !== range(0, count($v) - 1)) $s[$k] += $v;
+    }
+    return $s;
+}
+
+function ght_settings_save(array $s): void
+{
+    $f = GHT_DATA . '/settings.json';
+    file_put_contents($f . '.tmp', json_encode($s, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    @chmod($f . '.tmp', 0640);
+    rename($f . '.tmp', $f);
+}
+
+/* ---------- email helpers ---------- */
+
+/** Email one person (no hidden copy). Returns false when email is not set up or sending failed. */
+function ght_mail_to(string $to, string $subject, string $body, ?string $replyTo = null): bool
+{
+    $cfg = ght_mail_config();
+    if (!$cfg || !filter_var($to, FILTER_VALIDATE_EMAIL)) return false;
+    $cfg['to'] = $to;
+    $cfg['bcc'] = '';
+    try { smtp_send($cfg, $subject, $body, $replyTo); return true; }
+    catch (Throwable $e) { error_log('gulfhometutor mail to: ' . $e->getMessage()); return false; }
+}
+
+/** Email the site owner (uses the configured recipient and hidden copy). */
+function ght_mail_admin(string $subject, string $body, ?string $replyTo = null): bool
+{
+    $cfg = ght_mail_config();
+    if (!$cfg) return false;
+    try { smtp_send($cfg, $subject, $body, $replyTo); return true; }
+    catch (Throwable $e) { error_log('gulfhometutor mail admin: ' . $e->getMessage()); return false; }
+}
+
+/** Find a student or teacher by email. */
+function ght_account_by_email(string $role, string $email): ?array
+{
+    return $role === 'teacher' ? teacher_by_email($email) : student_by_email($email);
+}
+
+function ght_account_save(string $role, array $acc): void
+{
+    $role === 'teacher' ? teacher_save($acc) : student_save($acc);
+}
+
+function ght_referral_code(): string
+{
+    $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    $c = 'GHT-';
+    for ($i = 0; $i < 6; $i++) $c .= $chars[random_int(0, strlen($chars) - 1)];
+    return $c;
+}
+
+function student_by_ref(string $code): ?array
+{
+    $code = strtoupper(trim($code));
+    if ($code === '') return null;
+    foreach (students_all() as $s) if (($s['ref_code'] ?? '') === $code) return $s;
+    return null;
+}

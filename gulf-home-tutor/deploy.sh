@@ -15,7 +15,7 @@
 
 D=/var/www/gulfhometutor.com
 B=https://raw.githubusercontent.com/farhatalishah19-source/farhatalishah19.github.io/ccr-13ecad1b-kp0ooj/gulf-home-tutor
-FILES="index.html send.php api.php admin.php _lib/common.php _lib/mail.php robots.txt sitemap.xml llms.txt og-image.jpg"
+TARBALL=https://codeload.github.com/farhatalishah19-source/farhatalishah19.github.io/tar.gz/refs/heads/ccr-13ecad1b-kp0ooj
 DATA=/var/lib/gulfhometutor
 CONF_DIR=/etc/gulfhometutor
 
@@ -24,17 +24,20 @@ mkdir -p "$D"
 if [ -e "${D}.bak-original" ]; then echo "Backup already exists: ${D}.bak-original"; else cp -a "$D" "${D}.bak-original" && echo "Backup saved: ${D}.bak-original"; fi
 
 echo "== 2. Download site =="
-mkdir -p "$D/_lib"
-for f in $FILES; do
-  curl -fsSL -o "$D/$f.new" "$B/$f" && mv "$D/$f.new" "$D/$f" || { echo "Download FAILED: $f"; rm -f "$D/$f.new"; exit 1; }
-done
+# Download the whole site folder (pages, blog, PHP) from GitHub in one go
+TMPD=$(mktemp -d)
+if ! curl -fsSL "$TARBALL" | tar -xz -C "$TMPD"; then echo "Download FAILED"; rm -rf "$TMPD"; exit 1; fi
+SRC=$(find "$TMPD" -maxdepth 2 -type d -name gulf-home-tutor | head -1)
+[ -f "$SRC/index.html" ] && [ -f "$SRC/api.php" ] || { echo "Download FAILED: site folder not found"; rm -rf "$TMPD"; exit 1; }
+cp -a "$SRC"/. "$D"/
+rm -rf "$TMPD"
 # Old site files that the new site does not use (they are kept in the backup folder)
 rm -f "$D/contact.php" "$D/settings.js" "$D/site.js" "$D/style.css"
 chown -R www-data:www-data "$D"
 ls -la "$D"
 
 echo "== 3. Private data folders =="
-mkdir -p "$DATA/teachers" "$DATA/students" "$DATA/uploads" "$DATA/ratelimit" "$CONF_DIR"
+mkdir -p "$DATA/teachers" "$DATA/students" "$DATA/uploads" "$DATA/ratelimit" "$DATA/bookings" "$DATA/reviews" "$DATA/invoices" "$DATA/resets" "$CONF_DIR"
 chown -R www-data:www-data "$DATA"; chmod -R u+rwX,g-w,o-rwx "$DATA"
 chown root:www-data "$CONF_DIR"; chmod 750 "$CONF_DIR"
 echo "Teacher data: $DATA (not reachable from the web)"
@@ -77,7 +80,7 @@ if [ -n "$SOCK" ] && ! grep -q "GHT-PHP" "$CONF"; then
 <?php
 [$_, $f, $sock] = $argv;
 $s = file_get_contents($f);
-$blk = 'location ~ ^/(send|api|admin)\.php$ { include snippets/fastcgi-php.conf; fastcgi_pass unix:' . $sock . '; client_max_body_size 20m; } # GHT-PHP'
+$blk = 'location ~ ^/(send|api|admin|invoice)\.php$ { include snippets/fastcgi-php.conf; fastcgi_pass unix:' . $sock . '; client_max_body_size 20m; } # GHT-PHP'
      . "\n    " . 'location ^~ /_lib/ { deny all; } # GHT-LIB'
      . "\n    " . 'location ~ \.php$ { deny all; } # GHT-DENY';
 $n = 0;
@@ -90,6 +93,26 @@ PHP
   php "$NGXPHP" "$CONF" "$SOCK"
   rm -f "$NGXPHP"
 fi
+# Older installs: also allow invoice.php
+if grep -q "GHT-PHP" "$CONF" && ! grep -q "admin|invoice" "$CONF"; then
+  cp -a "$CONF" "${CONF}.bak-before-invoice"
+  php -r '$f=$argv[1];file_put_contents($f,str_replace("(send|api|admin)\\.php","(send|api|admin|invoice)\\.php",file_get_contents($f)));' "$CONF"
+  grep -q "admin|invoice" "$CONF" && echo "Nginx: invoice.php enabled"
+fi
+
+echo "== 5b. Backups + class reminders =="
+mkdir -p /var/backups/gulfhometutor && chmod 700 /var/backups/gulfhometutor
+cat > /etc/cron.daily/gulfhometutor-backup <<'EOF'
+#!/bin/sh
+# Gulf Home Tutor: daily backup of teacher/student/booking data and settings, kept for 14 days
+tar -czf /var/backups/gulfhometutor/ght-$(date +%Y%m%d).tar.gz /var/lib/gulfhometutor /etc/gulfhometutor 2>/dev/null
+find /var/backups/gulfhometutor -name 'ght-*.tar.gz' -mtime +14 -delete
+EOF
+chmod 755 /etc/cron.daily/gulfhometutor-backup
+/etc/cron.daily/gulfhometutor-backup && echo "Backup done: $(ls -1t /var/backups/gulfhometutor | head -1) (daily, kept 14 days, in /var/backups/gulfhometutor)"
+printf '# Gulf Home Tutor: email class reminders 24 hours and 1 hour before each confirmed class\n*/15 * * * * www-data php %s/_lib/cron.php reminders >/dev/null 2>&1\n' "$D" > /etc/cron.d/gulfhometutor
+chmod 644 /etc/cron.d/gulfhometutor
+echo "Class reminders: every 15 minutes (needs the email settings)"
 
 echo "== 6. Settings =="
 if [ ! -s "$CONF_DIR/admin.php" ]; then
@@ -155,6 +178,10 @@ if nginx -t; then
   echo "admin.php       $(t /admin.php)            (200 = ok)"
   echo "send.php        $(t /send.php)            (405 = ok, POST only)"
   echo "_lib blocked    $(t /_lib/common.php)            (403 = ok)"
+  echo "invoice.php     $(t '/invoice.php?id=x')            (404 = ok, needs a real invoice link)"
+  echo "city page       $(t /o-level-igcse-tutors-dubai/)            (200 = ok)"
+  echo "blog            $(t /blog/)            (200 = ok)"
+  echo "privacy policy  $(t /privacy-policy/)            (200 = ok)"
   echo "robots.txt      $(t /robots.txt)            (200 = ok)"
   echo "sitemap.xml     $(t /sitemap.xml)            (200 = ok)"
   echo "llms.txt        $(t /llms.txt)            (200 = ok)"

@@ -6,6 +6,8 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/_lib/common.php';
+require __DIR__ . '/_lib/mail.php';
+require __DIR__ . '/_lib/admin_more.php';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -58,6 +60,21 @@ if ($isAdmin && isset($_GET['doc'], $_GET['kind'])) {
     exit;
 }
 
+/* ---------- tutor photo viewer (admin only; approved or pending) ---------- */
+if ($isAdmin && isset($_GET['photo'])) {
+    $t = teacher_load((string)$_GET['photo']);
+    $file = $t ? (string)(!empty($_GET['pending']) ? ($t['media']['photo_pending'] ?? '') : ($t['media']['photo'] ?? '')) : '';
+    $path = $file !== '' ? ght_dir('uploads') . '/' . $t['id'] . '/' . basename($file) : '';
+    if ($path === '' || !is_file($path)) { http_response_code(404); exit('Not found'); }
+    $ext = pathinfo($path, PATHINFO_EXTENSION);
+    header('Content-Type: ' . (['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'][$ext] ?? 'application/octet-stream'));
+    readfile($path);
+    exit;
+}
+
+/* ---------- bookings, invoices, reviews, payouts, settings ---------- */
+if ($isAdmin && ($m = admin_more_actions()) !== '') $msg = $m;
+
 /* ---------- student actions ---------- */
 if ($isAdmin && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['sid'])) {
     if (!ght_csrf_ok($_POST['csrf'] ?? null)) {
@@ -107,10 +124,11 @@ if ($isAdmin && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['i
 }
 
 $csrf = ght_csrf_token();
-$tab = in_array($_GET['tab'] ?? '', ['pending', 'approved', 'rejected', 'students'], true) ? $_GET['tab'] : 'pending';
+$tab = in_array($_GET['tab'] ?? '', ['pending', 'approved', 'rejected', 'students', 'bookings', 'invoices', 'reviews', 'payouts', 'settings'], true) ? $_GET['tab'] : 'pending';
 $all = $isAdmin ? teachers_all() : [];
 $counts = ['pending' => 0, 'approved' => 0, 'rejected' => 0];
 $students = $isAdmin ? students_all() : [];
+$tbookings = $isAdmin ? ent_all('bookings') : [];
 foreach ($all as $t) { if (isset($counts[$t['status']])) $counts[$t['status']]++; }
 $fmt12 = function (string $t): string { if (!ght_valid_time($t)) return $t; [$H, $M] = array_map('intval', explode(':', $t)); return (($H % 12) ?: 12) . ':' . sprintf('%02d', $M) . ($H < 12 ? ' AM' : ' PM'); };
 ?><!doctype html>
@@ -139,6 +157,7 @@ header b{font-size:18px}.wrap{max-width:1100px;margin:0 auto;padding:20px 16px}
 .docs a{display:inline-block;margin:4px 8px 4px 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--navy);font-weight:600}
 .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .acts form{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0}
+select{font:inherit;padding:7px 9px;border:1px solid #cdd6e0;border-radius:6px;background:#fff}
 input[type=number],input[type=text],input[type=password]{font:inherit;padding:7px 9px;border:1px solid #cdd6e0;border-radius:6px}
 input[type=number]{width:110px}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
@@ -152,7 +171,7 @@ input[type=number]{width:110px}
 <?php if (!$isAdmin): ?>
   <form class="login" method="post" action="admin.php" autocomplete="off">
     <h2 style="margin:0 0 6px;color:var(--navy)">Gulf Home Tutor · Admin</h2>
-    <div class="sub">Sign in to review teacher registrations.</div>
+    <div class="sub">Sign in to manage teachers, students, bookings and invoices.</div>
     <?php if ($msg): ?><p class="msg" style="margin-top:12px"><?= h($msg) ?></p><?php endif; ?>
     <input type="hidden" name="do" value="login"><input type="hidden" name="csrf" value="<?= h($csrf) ?>">
     <label for="u">Username</label><input id="u" name="user" required>
@@ -168,6 +187,12 @@ input[type=number]{width:110px}
     <nav class="tabs">
       <?php foreach ($counts as $k => $n): ?><a href="?tab=<?= $k ?>" class="<?= $k === $tab ? 'on' : '' ?>">Teachers: <?= ucfirst($k) ?> (<?= $n ?>)</a><?php endforeach; ?>
       <a href="?tab=students" class="<?= $tab === 'students' ? 'on' : '' ?>">Students (<?= count($students) ?>)</a>
+      <?php $nb = count(array_filter(ent_all('bookings'), fn($b) => $b['status'] === 'new')); $nr = count(array_filter(ent_all('reviews'), fn($r) => $r['status'] === 'pending')); ?>
+      <a href="?tab=bookings" class="<?= $tab === 'bookings' ? 'on' : '' ?>">Bookings<?= $nb ? " ($nb new)" : '' ?></a>
+      <a href="?tab=invoices" class="<?= $tab === 'invoices' ? 'on' : '' ?>">Invoices</a>
+      <a href="?tab=reviews" class="<?= $tab === 'reviews' ? 'on' : '' ?>">Reviews<?= $nr ? " ($nr new)" : '' ?></a>
+      <a href="?tab=payouts" class="<?= $tab === 'payouts' ? 'on' : '' ?>">Teacher payouts</a>
+      <a href="?tab=settings" class="<?= $tab === 'settings' ? 'on' : '' ?>">Settings</a>
     </nav>
     <?php $shown = 0; foreach ($all as $t): if ($t['status'] !== $tab) continue; $shown++; $pr = $t['profile']; $av = $t['availability']; ?>
       <div class="card">
@@ -188,6 +213,7 @@ input[type=number]{width:110px}
         <div class="docs"><?php foreach (GHT_DOCS as $k => $label): if (empty($t['docs'][$k])) continue; ?>
           <a href="?doc=<?= h($t['id']) ?>&amp;kind=<?= h($k) ?>" target="_blank" rel="noopener">📄 <?= h($label) ?></a>
         <?php endforeach; ?></div>
+        <?= admin_teacher_extra($t, $csrf, $tbookings) ?>
         <?php if (!empty($t['admin_note'])): ?><div class="sub">Note: <?= h($t['admin_note']) ?></div><?php endif; ?>
         <div class="acts">
           <?php if ($t['status'] !== 'approved'): ?>
@@ -207,7 +233,7 @@ input[type=number]{width:110px}
             <input type="text" name="confirm" placeholder="Type DELETE" style="width:120px"> <button class="btn b-red">Delete</button></form>
         </div>
       </div>
-    <?php endforeach; if (!$shown && $tab !== 'students'): ?><div class="empty">No <?= h($tab) ?> teachers.</div><?php endif; ?>
+    <?php endforeach; if (!$shown && in_array($tab, ['pending', 'approved', 'rejected'], true)): ?><div class="empty">No <?= h($tab) ?> teachers.</div><?php endif; ?>
     <?php if ($tab === 'students'): foreach ($students as $s): ?>
       <div class="card">
         <h3><?= h($s['student_name']) ?> <?php if (!empty($s['contacted'])): ?><span class="pill p-approved">Contacted</span><?php else: ?><span class="pill p-pending">New</span><?php endif; ?></h3>
@@ -230,6 +256,7 @@ input[type=number]{width:110px}
         </div>
       </div>
     <?php endforeach; if (!$students): ?><div class="empty">No students have registered yet.</div><?php endif; endif; ?>
+    <?php admin_more_tab($tab, $csrf); ?>
   </div>
 <?php endif; ?>
 </body>

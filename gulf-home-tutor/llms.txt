@@ -1,0 +1,57 @@
+# Gulf Home Tutor
+
+> Gulf Home Tutor provides one-to-one online tutoring for students in the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. All classes are held online on our LMS, recorded and monitored 24/7. No tutor visits a student's home. A free demo class is offered before any payment.
+
+Website: https://gulfhometutor.com/
+Contact: WhatsApp / phone +92 310 1057732, email zenbeg4@gmail.com
+LMS login: https://lms.learnexa.tech/login/index.php
+
+## Subjects and curricula
+
+- Mathematics: K-12, algebra, calculus, geometry and exam prep (British GCSE / A Level, American AP / SAT, IB, CBSE)
+- Science: physics, chemistry, biology, general science
+- English: language, literature, grammar, creative writing, IELTS / TOEFL
+- Urdu: reading, writing, grammar and literature (Pakistani boards, IGCSE Urdu)
+- Quran & Tajweed: Nazra, Hifz, Tajweed and Islamic studies
+- Arabic, Islamic Studies, Computer Science, and exam preparation (IELTS, SAT, EmSAT, MDCAT)
+
+## How it works
+
+1. Tell us the grade, subjects and curriculum (register as a student or use the booking form).
+2. We match the student with a verified online tutor.
+3. The student takes a free demo class.
+4. After confirmation, the fee for the booked classes is paid 100% in advance. The LMS has a one-time subscription fee of Rs. 5,000, valid for life.
+
+## Pricing (per hour, Pakistani Rupees)
+
+- Starter: Rs. 1,000 per hour, 4 hours a month
+- Standard: Rs. 1,500 per hour, 12 hours a month, weekly progress reports
+- Intensive: Rs. 2,500 per hour, 24 hours a month, dedicated tutor and full exam prep
+- Custom: flexible timing and a 30 Days Class option; the website calculates the amount from hours x classes x plan rate
+
+## Online LMS features
+
+- Live online classes and uploaded lectures that can be watched again
+- Pre-assessment before the course and post-assessment after it
+- Exam preparation practice and weekly student progress reports
+
+## Safety
+
+- Every lecture is recorded and monitored 24/7.
+- Teachers never share their personal details in class and never ask students for theirs.
+- Any harassment leads to immediate termination of the teacher and legal action.
+- Students and parents agree to the Student Safety Policy when they register or book.
+
+## Registration
+
+- Register as Student: https://gulfhometutor.com/#student
+- Register as Tutor: https://gulfhometutor.com/#teach (teachers upload their degree and CNIC; an admin approves them before their profile, timing and availability appear on the site; contact details are never shown publicly)
+
+## Pages
+
+- [Home](https://gulfhometutor.com/): overview and subjects
+- [Find Tutors](https://gulfhometutor.com/#tutors): approved tutors with subjects, timing and availability
+- [Subjects](https://gulfhometutor.com/#subjects): subjects, curricula and custom study plan
+- [Online LMS](https://gulfhometutor.com/#lms): LMS features and one-time subscription
+- [How It Works](https://gulfhometutor.com/#how): steps, Student Safety Policy and FAQ
+- [Pricing](https://gulfhometutor.com/#pricing): plans and free demo class booking

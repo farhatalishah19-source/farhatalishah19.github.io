@@ -1,0 +1,10 @@
+# Gulf Home Tutor
+User-agent: *
+Allow: /
+Allow: /api.php?action=public_teachers
+Disallow: /admin.php
+Disallow: /api.php
+Disallow: /send.php
+Disallow: /_lib/
+
+Sitemap: https://gulfhometutor.com/sitemap.xml

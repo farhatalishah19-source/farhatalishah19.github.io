@@ -10,11 +10,12 @@
 #   4. Makes sure PHP-FPM exists and allows 5 MB document uploads
 #   5. Sets up Nginx: only send.php, api.php and admin.php run as PHP; /_lib/ and all other .php are blocked
 #   6. Asks for an admin password (first run only) and, optionally, the email settings
+#      and the Google Search Console / Bing Webmaster verification codes
 #   7. Reloads and tests
 
 D=/var/www/gulfhometutor.com
 B=https://raw.githubusercontent.com/farhatalishah19-source/farhatalishah19.github.io/ccr-13ecad1b-kp0ooj/gulf-home-tutor
-FILES="index.html send.php api.php admin.php _lib/common.php _lib/mail.php"
+FILES="index.html send.php api.php admin.php _lib/common.php _lib/mail.php robots.txt sitemap.xml llms.txt og-image.jpg"
 DATA=/var/lib/gulfhometutor
 CONF_DIR=/etc/gulfhometutor
 
@@ -33,7 +34,7 @@ chown -R www-data:www-data "$D"
 ls -la "$D"
 
 echo "== 3. Private data folders =="
-mkdir -p "$DATA/teachers" "$DATA/uploads" "$DATA/ratelimit" "$CONF_DIR"
+mkdir -p "$DATA/teachers" "$DATA/students" "$DATA/uploads" "$DATA/ratelimit" "$CONF_DIR"
 chown -R www-data:www-data "$DATA"; chmod -R u+rwX,g-w,o-rwx "$DATA"
 chown root:www-data "$CONF_DIR"; chmod 750 "$CONF_DIR"
 echo "Teacher data: $DATA (not reachable from the web)"
@@ -123,6 +124,28 @@ if [ ! -s "$CONF_DIR/mail.php" ] && [ -t 0 ]; then
   fi
 fi
 
+# Search engine verification (Google Search Console, Bing Webmaster Tools).
+# Codes are kept in /etc/gulfhometutor/seo.conf and written into index.html on every deploy.
+# To change them later: rm /etc/gulfhometutor/seo.conf and run this script again.
+SEO="$CONF_DIR/seo.conf"
+if [ ! -e "$SEO" ] && [ -t 0 ]; then
+  echo "Search engine verification (optional, press Enter to skip)"
+  echo "  Paste the code, or the whole <meta ...> tag, that Google / Bing gives you for the 'HTML tag' method."
+  read -r -p "  Google Search Console code: " G
+  read -r -p "  Bing Webmaster code: " BI
+  pick() { local v="$1"; if echo "$v" | grep -q 'content='; then v=$(echo "$v" | sed -n 's/.*content="\([^"]*\)".*/\1/p'); fi; echo "$v" | tr -cd 'A-Za-z0-9_-' | cut -c1-120; }
+  printf 'GOOGLE=%s\nBING=%s\n' "$(pick "$G")" "$(pick "$BI")" > "$SEO"
+  chmod 640 "$SEO"
+  echo "  Verification codes saved."
+fi
+if [ -e "$SEO" ]; then
+  G=$(sed -n 's/^GOOGLE=//p' "$SEO" | tr -cd 'A-Za-z0-9_-'); BI=$(sed -n 's/^BING=//p' "$SEO" | tr -cd 'A-Za-z0-9_-')
+  TAGS=""
+  [ -n "$G" ] && TAGS="$TAGS<meta name=\"google-site-verification\" content=\"$G\">"
+  [ -n "$BI" ] && TAGS="$TAGS<meta name=\"msvalidate.01\" content=\"$BI\">"
+  if [ -n "$TAGS" ]; then sed -i "s|<!-- SEO-VERIFY -->|$TAGS|" "$D/index.html"; echo "Search engine verification tags added to index.html"; fi
+fi
+
 echo "== 7. Reload & test =="
 if nginx -t; then
   systemctl reload nginx
@@ -132,6 +155,9 @@ if nginx -t; then
   echo "admin.php       $(t /admin.php)            (200 = ok)"
   echo "send.php        $(t /send.php)            (405 = ok, POST only)"
   echo "_lib blocked    $(t /_lib/common.php)            (403 = ok)"
+  echo "robots.txt      $(t /robots.txt)            (200 = ok)"
+  echo "sitemap.xml     $(t /sitemap.xml)            (200 = ok)"
+  echo "llms.txt        $(t /llms.txt)            (200 = ok)"
 else
   echo "Nginx config test FAILED - restoring the previous config, nothing was reloaded."
   [ -e "${CONF}.bak-before-teachers" ] && cp -a "${CONF}.bak-before-teachers" "$CONF"

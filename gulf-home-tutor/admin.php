@@ -58,6 +58,24 @@ if ($isAdmin && isset($_GET['doc'], $_GET['kind'])) {
     exit;
 }
 
+/* ---------- student actions ---------- */
+if ($isAdmin && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['sid'])) {
+    if (!ght_csrf_ok($_POST['csrf'] ?? null)) {
+        $msg = 'Session expired. Please try again.';
+    } elseif ($s = student_load((string)$_POST['sid'])) {
+        if (($_POST['do'] ?? '') === 'delete_student' && ($_POST['confirm'] ?? '') === 'DELETE') {
+            @unlink(student_file($s['id']));
+            $msg = 'Deleted student ' . $s['student_name'] . '.';
+        } elseif (($_POST['do'] ?? '') === 'contacted') {
+            $s['contacted'] = empty($s['contacted']) ? gmdate('c') : null;
+            student_save($s);
+            $msg = $s['contacted'] ? 'Marked ' . $s['student_name'] . ' as contacted.' : 'Marked ' . $s['student_name'] . ' as not contacted.';
+        } else {
+            $msg = 'To delete, type DELETE in the box first.';
+        }
+    }
+}
+
 /* ---------- actions ---------- */
 if ($isAdmin && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['id'])) {
     if (!ght_csrf_ok($_POST['csrf'] ?? null)) {
@@ -89,9 +107,10 @@ if ($isAdmin && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['i
 }
 
 $csrf = ght_csrf_token();
-$tab = in_array($_GET['tab'] ?? '', ['pending', 'approved', 'rejected'], true) ? $_GET['tab'] : 'pending';
+$tab = in_array($_GET['tab'] ?? '', ['pending', 'approved', 'rejected', 'students'], true) ? $_GET['tab'] : 'pending';
 $all = $isAdmin ? teachers_all() : [];
 $counts = ['pending' => 0, 'approved' => 0, 'rejected' => 0];
+$students = $isAdmin ? students_all() : [];
 foreach ($all as $t) { if (isset($counts[$t['status']])) $counts[$t['status']]++; }
 $fmt12 = function (string $t): string { if (!ght_valid_time($t)) return $t; [$H, $M] = array_map('intval', explode(':', $t)); return (($H % 12) ?: 12) . ':' . sprintf('%02d', $M) . ($H < 12 ? ' AM' : ' PM'); };
 ?><!doctype html>
@@ -147,7 +166,8 @@ input[type=number]{width:110px}
   <div class="wrap">
     <?php if ($msg): ?><div class="msg"><?= h($msg) ?></div><?php endif; ?>
     <nav class="tabs">
-      <?php foreach ($counts as $k => $n): ?><a href="?tab=<?= $k ?>" class="<?= $k === $tab ? 'on' : '' ?>"><?= ucfirst($k) ?> (<?= $n ?>)</a><?php endforeach; ?>
+      <?php foreach ($counts as $k => $n): ?><a href="?tab=<?= $k ?>" class="<?= $k === $tab ? 'on' : '' ?>">Teachers: <?= ucfirst($k) ?> (<?= $n ?>)</a><?php endforeach; ?>
+      <a href="?tab=students" class="<?= $tab === 'students' ? 'on' : '' ?>">Students (<?= count($students) ?>)</a>
     </nav>
     <?php $shown = 0; foreach ($all as $t): if ($t['status'] !== $tab) continue; $shown++; $pr = $t['profile']; $av = $t['availability']; ?>
       <div class="card">
@@ -187,7 +207,29 @@ input[type=number]{width:110px}
             <input type="text" name="confirm" placeholder="Type DELETE" style="width:120px"> <button class="btn b-red">Delete</button></form>
         </div>
       </div>
-    <?php endforeach; if (!$shown): ?><div class="empty">No <?= h($tab) ?> teachers.</div><?php endif; ?>
+    <?php endforeach; if (!$shown && $tab !== 'students'): ?><div class="empty">No <?= h($tab) ?> teachers.</div><?php endif; ?>
+    <?php if ($tab === 'students'): foreach ($students as $s): ?>
+      <div class="card">
+        <h3><?= h($s['student_name']) ?> <?php if (!empty($s['contacted'])): ?><span class="pill p-approved">Contacted</span><?php else: ?><span class="pill p-pending">New</span><?php endif; ?></h3>
+        <div class="sub">Registered <?= h(substr((string)$s['created'], 0, 16)) ?> UTC · Student Safety Policy accepted <?= h(substr((string)$s['consent_accepted_at'], 0, 16)) ?> UTC</div>
+        <div class="grid">
+          <div><span>Grade</span><?= h($s['grade']) ?></div>
+          <div><span>Curriculum</span><?= h($s['curriculum'] ?: '-') ?></div>
+          <div><span>Subjects</span><?= h(implode(', ', $s['subjects'])) ?></div>
+          <div><span>Location</span><?= h($s['country'] . ($s['city'] ? ', ' . $s['city'] : '')) ?></div>
+        </div>
+        <?php if (!empty($s['notes'])): ?><p style="margin:6px 0"><?= nl2br(h($s['notes'])) ?></p><?php endif; ?>
+        <div class="private"><b>Contact (admin only):</b><br>
+          <?= $s['parent_name'] ? 'Parent: ' . h($s['parent_name']) . ' · ' : '' ?>Phone / WhatsApp: <?= h($s['phone']) ?> · Email: <?= h($s['email']) ?>
+        </div>
+        <div class="acts">
+          <form method="post"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="sid" value="<?= h($s['id']) ?>"><input type="hidden" name="do" value="contacted">
+            <button class="btn b-ghost"><?= empty($s['contacted']) ? 'Mark as contacted' : 'Mark as not contacted' ?></button></form>
+          <form method="post"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="sid" value="<?= h($s['id']) ?>"><input type="hidden" name="do" value="delete_student">
+            <input type="text" name="confirm" placeholder="Type DELETE" style="width:120px"> <button class="btn b-red">Delete</button></form>
+        </div>
+      </div>
+    <?php endforeach; if (!$students): ?><div class="empty">No students have registered yet.</div><?php endif; endif; ?>
   </div>
 <?php endif; ?>
 </body>

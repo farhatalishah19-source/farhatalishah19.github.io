@@ -193,3 +193,54 @@ function ght_mail_config(): ?array
     $c = require $f;
     return is_array($c) ? $c : null;
 }
+
+/* ---------- student storage (private: never shown on the website) ---------- */
+
+const GHT_STUDENT_GRADES = ['KG / Early Years', 'Grade 1-5', 'Grade 6-8', 'Grade 9-10 / GCSE / IGCSE / O Level', 'Grade 11-12 / A Level / IB DP', 'College / University', 'Adult learner'];
+const GHT_CURRICULA = ['British (GCSE / IGCSE / A Level)', 'American (AP / SAT)', 'IB', 'CBSE / ICSE', 'Pakistani Boards (FBISE)', 'UAE / Saudi Ministry (MOE)', 'Quran / Islamic', 'Other'];
+const GHT_COUNTRIES = ['UAE', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'Pakistan', 'Other'];
+
+function student_file(string $id): string
+{
+    if (!ght_valid_id($id)) throw new InvalidArgumentException('bad id');
+    return ght_dir('students') . "/$id.json";
+}
+
+function student_load(string $id): ?array
+{
+    if (!ght_valid_id($id)) return null;
+    $f = student_file($id);
+    if (!is_file($f)) return null;
+    $s = json_decode((string)file_get_contents($f), true);
+    return is_array($s) ? $s : null;
+}
+
+function student_save(array $s): void
+{
+    $f = student_file($s['id']);
+    $tmp = $f . '.tmp' . bin2hex(random_bytes(4));
+    file_put_contents($tmp, json_encode($s, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    @chmod($tmp, 0640);
+    rename($tmp, $f);
+}
+
+/** @return array<int,array> newest first */
+function students_all(): array
+{
+    $out = [];
+    foreach (glob(ght_dir('students') . '/*.json') ?: [] as $f) {
+        $s = json_decode((string)file_get_contents($f), true);
+        if (is_array($s) && isset($s['id'])) $out[] = $s;
+    }
+    usort($out, fn($a, $b) => strcmp((string)($b['created'] ?? ''), (string)($a['created'] ?? '')));
+    return $out;
+}
+
+function student_by_email(string $email): ?array
+{
+    $email = strtolower(trim($email));
+    foreach (students_all() as $s) {
+        if (($s['email'] ?? '') === $email) return $s;
+    }
+    return null;
+}

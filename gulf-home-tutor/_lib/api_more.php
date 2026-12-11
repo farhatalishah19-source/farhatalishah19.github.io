@@ -46,9 +46,9 @@ function ght_extra_action(string $action, string $method): void
                   'hash' => hash('sha256', $raw), 'expires' => time() + 3600, 'used' => false];
             ent_save('resets', $r);
             $link = GHT_SITE_URL . '/?reset=' . $r['id'] . '.' . $raw . '#reset';
-            ght_mail_to($email, 'Reset your Gulf Home Tutor password',
+            ght_defer(fn() => ght_mail_to($email, 'Reset your Gulf Home Tutor password',
                 "We received a request to reset your password.\n\nOpen this link within 1 hour to choose a new password:\n$link\n\n"
-                . "If you did not ask for this, you can ignore this email. Your password stays the same.\n\nGulf Home Tutor");
+                . "If you did not ask for this, you can ignore this email. Your password stays the same.\n\nGulf Home Tutor"));
         }
         // Same answer whether or not the email exists, so nobody can check who is registered.
         out(200, ['ok' => true]);
@@ -137,11 +137,13 @@ function ght_extra_action(string $action, string $method): void
             . "Grade: $grade\nSubjects: " . implode(', ', $subjects) . "\n" . ($b['plan'] ? "Plan: {$b['plan']}\n" : '')
             . ($b['code'] ? "Code: {$b['code']} ({$b['discount']}% off)\n" : '');
         foreach ($details as $k => $v) $lines .= "$k: $v\n";
-        ght_mail_admin('New booking - Gulf Home Tutor', "A new booking was made on gulfhometutor.com.\n\n$lines\nManage it: " . GHT_SITE_URL . "/admin.php?tab=bookings\n", $email ?: null);
-        if ($email) {
-            ght_mail_to($email, 'We received your booking - Gulf Home Tutor',
-                "Assalam o Alaikum $name,\n\nThank you for booking with Gulf Home Tutor. We have received your request and will confirm it shortly on WhatsApp or email.\n\n$lines\nAll classes are online on our LMS, recorded and monitored 24/7.\n\nGulf Home Tutor\n" . GHT_SITE_URL . "\n");
-        }
+        ght_defer(function () use ($lines, $email, $name) {
+            ght_mail_admin('New booking - Gulf Home Tutor', "A new booking was made on gulfhometutor.com.\n\n$lines\nManage it: " . GHT_SITE_URL . "/admin.php?tab=bookings\n", $email ?: null);
+            if ($email) {
+                ght_mail_to($email, 'We received your booking - Gulf Home Tutor',
+                    "Assalam o Alaikum $name,\n\nThank you for booking with Gulf Home Tutor. We have received your request and will confirm it shortly on WhatsApp or email.\n\n$lines\nAll classes are online on our LMS, recorded and monitored 24/7.\n\nGulf Home Tutor\n" . GHT_SITE_URL . "\n");
+            }
+        });
         out(200, ['ok' => true, 'id' => $b['id']]);
 
     case 'busy':
@@ -198,7 +200,7 @@ function ght_extra_action(string $action, string $method): void
         $first = preg_split('/\s+/', trim((string)$s['parent_name'] ?: (string)$s['student_name']))[0] ?? 'Parent';
         ent_save('reviews', ['id' => ght_new_id(), 'created' => gmdate('c'), 'booking_id' => $b['id'], 'tutor_id' => $b['tutor_id'],
             'student_id' => $s['id'], 'reviewer' => mb_substr($first, 0, 30), 'country' => $s['country'], 'rating' => $rating, 'text' => $text, 'status' => 'pending']);
-        ght_mail_admin('New review waiting for approval - Gulf Home Tutor', "A parent left a $rating-star review for {$b['tutor_name']}.\n\n$text\n\nApprove it: " . GHT_SITE_URL . "/admin.php?tab=reviews\n");
+        ght_defer(fn() => ght_mail_admin('New review waiting for approval - Gulf Home Tutor', "A parent left a $rating-star review for {$b['tutor_name']}.\n\n$text\n\nApprove it: " . GHT_SITE_URL . "/admin.php?tab=reviews\n"));
         out(200, ['ok' => true]);
 
     /* ---------------- tutor photo + intro video ---------------- */
@@ -233,7 +235,7 @@ function ght_extra_action(string $action, string $method): void
         if (!$changed) out(422, ['ok' => false, 'error' => 'Choose a photo or paste a video link.']);
         $t['media']['status'] = 'pending';
         teacher_save($t);
-        ght_mail_admin('Tutor photo or video waiting for approval', "{$t['profile']['name']} uploaded a new photo or intro video.\n\nReview it: " . GHT_SITE_URL . "/admin.php?tab=approved\n");
+        ght_defer(fn() => ght_mail_admin('Tutor photo or video waiting for approval', "{$t['profile']['name']} uploaded a new photo or intro video.\n\nReview it: " . GHT_SITE_URL . "/admin.php?tab=approved\n"));
         out(200, ['ok' => true]);
 
     case 'photo':

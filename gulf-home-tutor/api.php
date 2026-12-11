@@ -22,6 +22,7 @@ function out(int $code, array $data): never
 {
     http_response_code($code);
     echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    ght_run_deferred();   // emails are sent after the answer
     exit;
 }
 
@@ -143,7 +144,7 @@ switch ($action) {
         session_regenerate_id(true);
         $_SESSION['teacher_id'] = $id;
 
-        if ($cfg = ght_mail_config()) {
+        if ($cfg = ght_mail_config()) ght_defer(function () use ($cfg, $name, $subjects, $exp, $degree) {
             try {
                 smtp_send($cfg, 'New teacher registration - Gulf Home Tutor',
                     "A new teacher has registered and is waiting for approval.\n\n"
@@ -152,7 +153,7 @@ switch ($action) {
             } catch (Throwable $e) {
                 error_log('gulfhometutor api.php mail: ' . $e->getMessage());
             }
-        }
+        });
         out(200, ['ok' => true, 'status' => 'pending']);
 
     case 'login':
@@ -267,7 +268,7 @@ switch ($action) {
         session_regenerate_id(true);
         $_SESSION['student_id'] = $s['id'];
 
-        if ($cfg = ght_mail_config()) {
+        if ($cfg = ght_mail_config()) ght_defer(function () use ($cfg, $student, $parent, $grade, $curr, $subjects, $country, $city, $phone, $email, $notes) {
             try {
                 smtp_send($cfg, 'New student registration - Gulf Home Tutor',
                     "A new student has registered on gulfhometutor.com.\n\n"
@@ -282,7 +283,7 @@ switch ($action) {
             } catch (Throwable $e) {
                 error_log('gulfhometutor api.php student mail: ' . $e->getMessage());
             }
-        }
+        });
         out(200, ['ok' => true]);
 
     case 'student_login':

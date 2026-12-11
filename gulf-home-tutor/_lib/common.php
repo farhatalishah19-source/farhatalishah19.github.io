@@ -293,6 +293,19 @@ function ent_all(string $type): array
 
 function ght_new_id(): string { return bin2hex(random_bytes(8)); }
 
+/* ---------- work to do after the response is sent (emails), so forms answer quickly ---------- */
+$GLOBALS['GHT_DEFER'] = [];
+function ght_defer(callable $f): void { $GLOBALS['GHT_DEFER'][] = $f; }
+function ght_run_deferred(): void
+{
+    if (empty($GLOBALS['GHT_DEFER'])) return;
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();   // the visitor gets the answer now
+    foreach ($GLOBALS['GHT_DEFER'] as $f) {
+        try { $f(); } catch (Throwable $e) { error_log('gulfhometutor deferred: ' . $e->getMessage()); }
+    }
+    $GLOBALS['GHT_DEFER'] = [];
+}
+
 /* ---------- admin-editable settings (payment details, coupons, social links, analytics) ---------- */
 
 function ght_settings(): array
